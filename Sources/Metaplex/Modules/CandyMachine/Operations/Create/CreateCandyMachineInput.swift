@@ -7,7 +7,7 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 struct CreateCandyMachineInput {
     let candyMachine: Account

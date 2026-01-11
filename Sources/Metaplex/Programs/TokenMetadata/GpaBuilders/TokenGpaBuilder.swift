@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 class TokenGpaBuilder: TokenProgramGpaBuilder {
     func selectMint() -> TokenGpaBuilder {

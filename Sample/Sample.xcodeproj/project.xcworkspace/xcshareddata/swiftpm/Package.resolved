@@ -55,9 +55,9 @@
       }
     },
     {
-      "identity" : "solana.swift",
+      "identity" : "trezoa.swift",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/metaplex-foundation/Solana.Swift.git",
+      "location" : "https://github.com/metaplex-foundation/Trezoa.Swift.git",
       "state" : {
         "branch" : "2.0.0",
         "revision" : "2e39f78bb7fa25967bbd51dcac24a3c5510f675a"

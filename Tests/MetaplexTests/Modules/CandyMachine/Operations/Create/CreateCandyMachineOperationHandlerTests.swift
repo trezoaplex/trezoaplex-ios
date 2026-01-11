@@ -14,11 +14,11 @@
 //import Foundation
 //import XCTest
 //
-//@testable import Metaplex
+//@testable import Trezoaplex
 //
 //final class CreateCandyMachineOperationTests: XCTestCase {
 //    func testCreateCandyMachineOperation() {
-//        let metaplex = TestDataProvider.createMetaplex()
+//        let metaplex = TestDataProvider.createTrezoaplex()
 //        let candyMachine = CandyMachineDataProvider.create(metaplex)
 //        XCTAssertNotNil(candyMachine)
 //    }

@@ -7,8 +7,8 @@
 
 import Foundation
 import XCTest
-import Solana
-@testable import Metaplex
+import Trezoa
+@testable import Trezoaplex
 
 final class GpaBuildersTests: XCTestCase {
     func testDataSizeSerialization() {

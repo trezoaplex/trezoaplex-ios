@@ -5,7 +5,7 @@
 //  Created by Michael J. Huber Jr. on 10/12/22.
 //
 
-import Solana
+import Trezoa
 
 public struct Pda {
     let publicKey: PublicKey

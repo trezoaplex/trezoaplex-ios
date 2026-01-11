@@ -2,12 +2,12 @@
 //  ViewController.swift
 //  ViewController
 //
-//  Created by Metaplex Studios on 5/16/22.
+//  Created by Trezoaplex Studios on 5/16/22.
 //
 
 import UIKit
-import Metaplex
-import Solana
+import Trezoaplex
+import Trezoa
 
 let NFTCollectionViewCellId = "NFTCollectionViewCell"
 class ViewController: UIViewController {
@@ -18,9 +18,9 @@ class ViewController: UIViewController {
     
     private var nftList:[NFT] = []
         
-    lazy var metaplex: Metaplex = {
-        let solana = SolanaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaSolana)
-        return Metaplex(connection: solana, identityDriver: GuestIdentityDriver(solanaRPC: solana.solanaRPC), storageDriver: URLSharedStorageDriver(urlSession: URLSession.shared))
+    lazy var metaplex: Trezoaplex = {
+        let trezoa = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
+        return Trezoaplex(connection: trezoa, identityDriver: GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC), storageDriver: URLSharedStorageDriver(urlSession: URLSession.shared))
     }()
     
     @IBOutlet weak var collectionView: UICollectionView!

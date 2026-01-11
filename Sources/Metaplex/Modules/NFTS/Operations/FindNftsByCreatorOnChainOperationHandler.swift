@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct FindNftsByCreatorInput {
     let creator: PublicKey
@@ -16,13 +16,13 @@ struct FindNftsByCreatorInput {
 typealias FindNftsByCreatorOperation = OperationResult<FindNftsByCreatorInput, OperationError>
 
 class FindNftsByCreatorOnChainOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
     var metadataV1GpaBuilder: MetadataV1GpaBuilder?
 
     typealias I = FindNftsByCreatorInput
     typealias O = [NFT?]
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

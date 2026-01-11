@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 public struct MetadataAccount: BufferLayout {
     static func pda(mintKey: PublicKey) -> Result<PublicKey, Error> {
@@ -44,12 +44,12 @@ public struct MetadataAccount: BufferLayout {
         key: UInt8,
         updateAuthority: PublicKey,
         mint: PublicKey,
-        data: MetaplexData,
+        data: TrezoaplexData,
         primarySaleHappened: Bool,
         isMutable: Bool,
         editionNonce: UInt8? = nil,
-        tokenStandard: MetaplexTokenStandard? = nil,
-        collection: MetaplexCollection? = nil
+        tokenStandard: TrezoaplexTokenStandard? = nil,
+        collection: TrezoaplexCollection? = nil
     ) {
         self.key = key
         self.updateAuthority = updateAuthority
@@ -66,12 +66,12 @@ public struct MetadataAccount: BufferLayout {
     public let key: UInt8
     public let updateAuthority: PublicKey
     public let mint: PublicKey
-    public let data: MetaplexData
+    public let data: TrezoaplexData
     public let primarySaleHappened: Bool
     public let isMutable: Bool
     public let editionNonce: UInt8?
-    public let tokenStandard: MetaplexTokenStandard?
-    public let collection: MetaplexCollection?
+    public let tokenStandard: TrezoaplexTokenStandard?
+    public let collection: TrezoaplexCollection?
 
     public init(from reader: inout BinaryReader) throws {
         self.key = try .init(from: &reader)
@@ -86,7 +86,7 @@ public struct MetadataAccount: BufferLayout {
         } else {
             self.editionNonce = nil
         }
-        self.tokenStandard = try? MetaplexTokenStandard(rawValue: UInt8.init(from: &reader))
+        self.tokenStandard = try? TrezoaplexTokenStandard(rawValue: UInt8.init(from: &reader))
         let hasCollection: Bool = try .init(from: &reader)
         if hasCollection {
             self.collection = try? .init(from: &reader)

@@ -8,10 +8,10 @@
 import AuctionHouse
 import Foundation
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct AuctionHouseDataProvider {
-    static func createAuctionHouse(_ metaplex: Metaplex) -> Auctionhouse? {
+    static func createAuctionHouse(_ metaplex: Trezoaplex) -> Auctionhouse? {
         guard let auctionHouse = create(metaplex) else { return nil }
 
         TestDataProvider.airDropFunds(metaplex, account: auctionHouse.auctionHouseFeeAccount)
@@ -19,7 +19,7 @@ struct AuctionHouseDataProvider {
         return auctionHouse
     }
 
-    private static func create(_ metaplex: Metaplex) -> Auctionhouse? {
+    private static func create(_ metaplex: Trezoaplex) -> Auctionhouse? {
         var result: Result<Auctionhouse, OperationError>?
 
         let lock = RunLoopSimpleLock()

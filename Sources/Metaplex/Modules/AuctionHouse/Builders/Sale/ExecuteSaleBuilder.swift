@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 extension TransactionBuilder {
     static func executeSaleBuilder(parameters: ExecuteSaleBuilderParameters) -> TransactionBuilder {

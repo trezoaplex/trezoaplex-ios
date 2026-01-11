@@ -6,17 +6,17 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias LoadListingOperation = OperationResult<LazyListing, OperationError>
 
 class LoadListingOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = LazyListing
     typealias O = Listing
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

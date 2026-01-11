@@ -7,17 +7,17 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 typealias CreateAuctionHouseOperation = OperationResult<CreateAuctionHouseInput, OperationError>
 
 class CreateAuctionHouseOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = CreateAuctionHouseInput
     typealias O = Auctionhouse
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

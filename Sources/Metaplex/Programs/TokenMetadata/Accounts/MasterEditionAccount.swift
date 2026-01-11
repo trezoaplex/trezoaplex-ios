@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 extension String {
     static let editionKeyword = "edition"

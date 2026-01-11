@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import Solana
+import Trezoa
 
 class LogInViewController: UIViewController {
     private var ownerPublicKeyString: String? = nil

@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 struct ExecuteSaleInput {
     let bid: Bid

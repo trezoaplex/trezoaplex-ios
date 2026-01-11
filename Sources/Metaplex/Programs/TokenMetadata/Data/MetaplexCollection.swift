@@ -1,5 +1,5 @@
 //
-//  MetaplexCollection.swift
+//  TrezoaplexCollection.swift
 //  
 //
 //  Created by Michael J. Huber Jr. on 9/12/22.
@@ -7,9 +7,9 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
-public struct MetaplexCollection: BorshCodable, BufferLayout {
+public struct TrezoaplexCollection: BorshCodable, BufferLayout {
     public static var BUFFER_LENGTH: UInt64 = 10
 
     public let verified: Bool

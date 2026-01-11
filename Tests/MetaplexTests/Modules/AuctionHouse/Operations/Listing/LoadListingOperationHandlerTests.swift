@@ -13,14 +13,14 @@
 
 //import AuctionHouse
 //import Foundation
-//import Solana
+//import Trezoa
 //import XCTest
 //
-//@testable import Metaplex
+//@testable import Trezoaplex
 //
 //final class LoadListingOperationHandlerTests: XCTestCase {
 //    func testLoadListingOperation() {
-//        let metaplex = TestDataProvider.createMetaplex()
+//        let metaplex = TestDataProvider.createTrezoaplex()
 //        guard let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(metaplex)
 //        else { return XCTFail("Couldn't create auction house") }
 //

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 let DATA_START = 1 + 32 + 32
 let NAME_START = DATA_START + 4

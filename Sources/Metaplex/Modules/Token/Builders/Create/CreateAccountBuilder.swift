@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 extension TransactionBuilder {
     static func createAccountBuilder(parameters: CreateAccountBuilderParameters) -> TransactionBuilder {

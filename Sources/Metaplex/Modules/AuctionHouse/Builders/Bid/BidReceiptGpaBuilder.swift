@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 class BidReceiptGpaBuilder: GpaBuilder {
     private struct Offsets {

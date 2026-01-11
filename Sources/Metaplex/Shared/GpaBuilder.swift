@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 struct AccountPublicKey: BufferLayout {
     let publicKey: PublicKey

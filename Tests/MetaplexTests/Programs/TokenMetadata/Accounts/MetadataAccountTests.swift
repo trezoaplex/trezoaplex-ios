@@ -7,10 +7,10 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 import XCTest
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 final class MetadataAccountTests: XCTestCase {
     func testFindAddress() {
@@ -26,7 +26,7 @@ final class MetadataAccountTests: XCTestCase {
     }
 
     func testMetadataAccountWithNonNftAccount() {
-        let connection = SolanaConnectionDriver(endpoint: .devnetSolana)
+        let connection = TrezoaConnectionDriver(endpoint: .devnetTrezoa)
 
         var result: Result<BufferInfo<MetadataAccount>, Error>?
         let lock = RunLoopSimpleLock()
@@ -40,7 +40,7 @@ final class MetadataAccountTests: XCTestCase {
         }
         lock.run()
 
-        if case .failure(SolanaError.nullValue) = result {
+        if case .failure(TrezoaError.nullValue) = result {
             XCTAssert(true)
         } else {
             XCTFail("Should be null value because it's a non Metadata account.")
@@ -48,7 +48,7 @@ final class MetadataAccountTests: XCTestCase {
     }
 
     func testMetadataAccountSerialization() {
-        let connection = Api(router: NetworkingRouter(endpoint: .mainnetBetaSolana), supportedTokens: [])
+        let connection = Api(router: NetworkingRouter(endpoint: .mainnetBetaTrezoa), supportedTokens: [])
 
         var result: Result<BufferInfoPureData, Error>?
         let lock = RunLoopSimpleLock()

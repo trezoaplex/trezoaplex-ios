@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public class TokenMetadataProgram {
     static let publicKey =

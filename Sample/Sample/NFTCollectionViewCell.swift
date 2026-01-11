@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import Metaplex
+import Trezoaplex
 import Kingfisher
 
 class NFTCollectionViewCell: UICollectionViewCell {

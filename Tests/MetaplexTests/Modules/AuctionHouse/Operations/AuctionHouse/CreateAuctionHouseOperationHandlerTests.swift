@@ -14,11 +14,11 @@
 //import Foundation
 //import XCTest
 //
-//@testable import Metaplex
+//@testable import Trezoaplex
 //
 //final class CreateAuctionHouseOperationTests: XCTestCase {
 //    func testCreateAuctionHouseOperation() {
-//        let metaplex = TestDataProvider.createMetaplex()
+//        let metaplex = TestDataProvider.createTrezoaplex()
 //        let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(metaplex)
 //        XCTAssertNotNil(auctionHouse)
 //    }

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public struct CreateMasterEditionV3InstructionAccounts {
     let edition: PublicKey

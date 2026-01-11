@@ -9,7 +9,7 @@ import Foundation
 
 
 struct JsonMetadataTask {
-    let metaplex: Metaplex
+    let metaplex: Trezoaplex
     let nft: NFT
 
     func use(onComplete: @escaping (Result<JsonMetadata, StorageDriverError>) -> Void) {

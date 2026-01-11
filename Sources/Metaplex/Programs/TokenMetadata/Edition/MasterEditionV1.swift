@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 public class MasterEditionV1: BufferLayout {
     public let supply: UInt64?

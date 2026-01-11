@@ -7,17 +7,17 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 typealias MintCandyMachineOperation = OperationResult<MintCandyMachineInput, OperationError>
 
 class MintCandyMachineOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = MintCandyMachineInput
     typealias O = NFT
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

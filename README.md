@@ -1,14 +1,14 @@
-# Metaplex iOS SDK
+# Trezoaplex iOS SDK
 
-This SDK helps developers get started with the on-chain tools provided by Metaplex. It focuses its API on common use cases to provide a smooth developer experience. 
+This SDK helps developers get started with the on-chain tools provided by Trezoaplex. It focuses its API on common use cases to provide a smooth developer experience. 
 
-⚠️ Please note that this SDK has been implemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases. 
+⚠️ Please note that this SDK has been itplemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases. 
 
-Please check the [Sample App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Sample).
+Please check the [Satple App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple).
 
 ## Installation
 
-From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Metaplex-iOS to your project.
+From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoaplex-iOS to your project.
 
 - File > Add Packages
 - Search `https://github.com/metaplex-foundation/metaplex-ios`
@@ -24,26 +24,26 @@ If you encounter any problem or have a question on adding the package to an Xcod
 - Swift 5.3+
 
 ## Setup
-The entry point to the Swift SDK is a `Metaplex` instance that will give you access to its API.
+The entry point to the Swift SDK is a `Trezoaplex` instance that will give you access to its API.
 
-Set the `SolanaConnectionDriver` and setup your environment. Provide a `StorageDriver` and `IdentityDriver`. You can also use the concrete implementations URLSharedStorageDriver for URLShared and GuestIdentityDriver for a guest Identity Driver. 
+Set the `TrezoaConnectionDriver` and setup your environment. Provide a `StorageDriver` and `IdentityDriver`. You can also use the concrete itplementations URLSharedStorageDriver for URLShared and GuestIdentityDriver for a guest Identity Driver. 
 
-You can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We might provide a default and simple implementation in the future.
+You can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We might provide a default and sitple itplementation in the future.
 
 ```swift
-let solanaDriver = SolanaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaSolana)
-let identityDriver = GuestIdentityDriver(solanaRPC: solana.solanaRPC)
+let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
+let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Metaplex(connection: solana, identityDriver: identityDriver, storageDriver: storageDriver)
+let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # Usage
-Once properly configured, that `Metaplex` instance can be used to access modules providing different sets of features. Currently, there is only one NFT module that can be accessed via the `nft()` method. From that module, you will be able to find, create and update NFTs with more features to come.
+Once properly configured, that `Trezoaplex` instance can be used to access modules providing different sets of features. Currently, there is only one NFT module that can be accessed via the `nft()` method. From that module, you will be able to find, create and update NFTs with more features to come.
 
 Lets dive in nfts module. 
 
 ## NFTs
-The NFT module can be accessed via `Metaplex.nft` and provide the following methods.
+The NFT module can be accessed via `Trezoaplex.nft` and provide the following methods.
 
 - [`findByMint(mint, callback)`](#findByMint)
 - [`findAllByMintList(mints, callback)`](#findAllByMintList)
@@ -142,7 +142,7 @@ metaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
 }
 ```
 
-Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Sample App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Sample).
+Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Satple App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple).
 
 ### createNft
 
@@ -165,7 +165,7 @@ Currently collections and verifying creators are not supported, but will be adde
 
 All of the methods above either return or interact with an `Nft` object. The `Nft` object is a read-only data representation of your NFT that contains all the information you need at the top level.
 
-You can see [its full data representation by checking the code](/Sources/Metaplex/Modules/NFTS/Models/NFT) but here is an overview of the properties that are available on the `Nft` object.
+You can see [its full data representation by checking the code](/Sources/Trezoaplex/Modules/NFTS/Models/NFT) but here is an overview of the properties that are available on the `Nft` object.
 
 ```swift
 // Always loaded.
@@ -177,7 +177,7 @@ public let name: String
 public let symbol: String
 public let uri: String
 public let sellerFeeBasisPoints: UInt16
-public let creators: [MetaplexCreator]
+public let creators: [TrezoaplexCreator]
 public let primarySaleHappened: Bool
 public let isMutable: Bool
 public let editionNonce: UInt8?
@@ -202,7 +202,7 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## Auction House
-The Auction House module can be accessed via `Metaplex.auctionHouse` and provide the following methods. This is still a WIP and we are continuously adding more tests and documentation. These methods belong to the `AuctionHouseClient` class. `AuctionHouseClient` is separated into four sections currently. `AuctionHouse`, `Bid`, `Listing`, and `Sale`. You can find more information about them below.
+The Auction House module can be accessed via `Trezoaplex.auctionHouse` and provide the following methods. This is still a WIP and we are continuously adding more tests and documentation. These methods belong to the `AuctionHouseClient` class. `AuctionHouseClient` is separated into four sections currently. `AuctionHouse`, `Bid`, `Listing`, and `Sale`. You can find more information about them below.
 
 - [`create(input, callback)`](#create)
 - [`findByAddress(address, callback)`](#findByAddress)
@@ -226,7 +226,7 @@ public func create(
     feeWithdrawalDestination: Account? = nil,
     treasuryWithdrawalDestinationOwner: PublicKey? = nil,
     auctioneerAuthority: PublicKey? = nil,
-    onComplete: @escaping (Result<Auctionhouse, OperationError>) -> Void
+    onCotplete: @escaping (Result<Auctionhouse, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -321,7 +321,7 @@ public func bid(
     tokens: UInt64? = 1,
     printReceipt: Bool = true,
     bookkeeper: Account? = nil,
-    onComplete: @escaping (Result<Bid, OperationError>) -> Void
+    onCotplete: @escaping (Result<Bid, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -333,7 +333,7 @@ The `findBidByReceipt` takes a `PublicKey` address and an Auction House, using `
 public func findBidByReceipt(
     _ address: PublicKey,
     auctionHouse: AuctionhouseArgs,
-    onComplete: @escaping (Result<Bid, OperationError>) -> Void
+    onCotplete: @escaping (Result<Bid, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -345,7 +345,7 @@ The `findBidByTradeState` is identical to `findBidByReceipt` except now you are 
 public func findBidByTradeState(
     _ address: PublicKey,
     auctionHouse: Auctionhouse,
-    onComplete: @escaping (Result<Bid, OperationError>) -> Void
+    onCotplete: @escaping (Result<Bid, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -363,7 +363,7 @@ enum BidPublicKeyType {
 public func findBidsBy(
     type: BidPublicKeyType,
     auctionHouse: AuctionhouseArgs,
-    onComplete: @escaping (Result<[Bidreceipt], OperationError>) -> Void
+    onCotplete: @escaping (Result<[Bidreceipt], OperationError>) -> Void
 ) { ... }
 ```
 
@@ -372,7 +372,7 @@ public func findBidsBy(
 Use `loadBid` to finish loading the `LazyBid` with an asset, `NFT`, for a particular bid on the Auction House.
 
 ```swift
-public func loadBid(_ bid: LazyBid, onComplete: @escaping (Result<Bid, OperationError>) -> Void) { ... }
+public func loadBid(_ bid: LazyBid, onCotplete: @escaping (Result<Bid, OperationError>) -> Void) { ... }
 ```
 
 ### cancelBid
@@ -384,7 +384,7 @@ public func cancelBid(
     auctioneerAuthority: Account? = nil,
     auctionHouse: AuctionhouseArgs,
     bid: Bid,
-    onComplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
+    onCotplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -470,7 +470,7 @@ public func list(
     tokens: UInt64 = 1,
     printReceipt: Bool = true,
     bookkeeper: Account? = nil,
-    onComplete: @escaping (Result<Listing, OperationError>) -> Void
+    onCotplete: @escaping (Result<Listing, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -482,7 +482,7 @@ The `findListingByReceipt` takes a `PublicKey` address and an Auction House, usi
 public func findListingByReceipt(
     _ address: PublicKey,
     auctionHouse: AuctionhouseArgs,
-    onComplete: @escaping (Result<Listing, OperationError>) -> Void
+    onCotplete: @escaping (Result<Listing, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -491,7 +491,7 @@ public func findListingByReceipt(
 Use `loadListing` to finish loading the `LazyListing` with an asset, `NFT`, for a particular listing on the Auction House.
 
 ```swift
-public func loadListing(_ listing: LazyListing, onComplete: @escaping (Result<Listing, OperationError>) -> Void) { ... }
+public func loadListing(_ listing: LazyListing, onCotplete: @escaping (Result<Listing, OperationError>) -> Void) { ... }
 ```
 
 ### cancelListing
@@ -503,7 +503,7 @@ public func cancelListing(
     auctioneerAuthority: Account? = nil,
     auctionHouse: Auctionhouse,
     listing: Listing,
-    onComplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
+    onCotplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -582,7 +582,7 @@ public func executeSale(
     auctioneerAuthority: Account? = nil,
     bookkeeper: Account? = nil,
     printReceipt: Bool = true,
-    onComplete: @escaping (Result<Purchase, OperationError>) -> Void
+    onCotplete: @escaping (Result<Purchase, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -594,7 +594,7 @@ The `findPurchaseByReceipt` takes a `PublicKey` address and an Auction House, us
 public func findPurchaseByReceipt(
     _ address: PublicKey,
     auctionHouse: AuctionhouseArgs,
-    onComplete: @escaping (Result<Purchase, OperationError>) -> Void
+    onCotplete: @escaping (Result<Purchase, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -603,7 +603,7 @@ public func findPurchaseByReceipt(
 Use `loadPurchase` to finish loading the `LazyPurchase` with an asset, `NFT`, for a particular listing on the Auction House.
 
 ```swift
-public func loadPurchase(_ purchase: LazyPurchase, onComplete: @escaping (Result<Purchase, OperationError>) -> Void) { ... }
+public func loadPurchase(_ purchase: LazyPurchase, onCotplete: @escaping (Result<Purchase, OperationError>) -> Void) { ... }
 ```
 
 ### Purchase
@@ -656,10 +656,10 @@ public struct Purchasereceipt: PurchasereceiptArgs {
 }
 ```
 
-You can [read more about Auction House in our online docs](https://docs.metaplex.com/programs/auction-house/overview).
+You can [read more about Auction House in our online docs](https://docs.trezoaplex.com/programs/auction-house/overview).
 
 ## Candy Machine
-The Candy Machine module can be accessed via `Metaplex.candyMachine` and provides the following methods. This is still a WIP and we are continuously adding more tests and documentation. These methods belong to the `CandyMachineClient` class. You can find more information below.
+The Candy Machine module can be accessed via `Trezoaplex.candyMachine` and provides the following methods. This is still a WIP and we are continuously adding more tests and documentation. These methods belong to the `CandyMachineClient` class. You can find more information below.
 
 - [`create(input, callback)`](#create)
 - [`mint(input, callback)`](#mint)
@@ -692,7 +692,7 @@ public func create(
     whitelistMintSettings: WhitelistMintSettings? = nil,
     gatekeeper: GatekeeperConfig? = nil,
     creatorState: CreatorState? = nil,
-    onComplete: @escaping (Result<CandyMachine, OperationError>) -> Void
+    onCotplete: @escaping (Result<CandyMachine, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -709,7 +709,7 @@ public func create(
         newToken: PublicKey? = nil,
         payerToken: PublicKey? = nil,
         whitelistToken: PublicKey? = nil,
-        onComplete: @escaping (Result<NFT, OperationError>) -> Void
+        onCotplete: @escaping (Result<NFT, OperationError>) -> Void
 ) { ... }
 ```
 
@@ -768,26 +768,26 @@ public struct CandyMachine {
 ```
 
 ## Identity
-The current identity of a `Metaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
+The current identity of a `Trezoaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
 
-This method returns an identity object with the following interface. All the methods required a solana api instance
+This method returns an identity object with the following interface. All the methods required a trezoa api instance
 
 ```swift
 public protocol IdentityDriver {
     var publicKey: PublicKey { get }
-    func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
-    func signTransaction(transaction: Transaction, onComplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
-    func signAllTransactions(transactions: [Transaction], onComplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
+    func sendTransaction(serializedTransaction: String, onCotplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
+    func signTransaction(transaction: Transaction, onCotplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
+    func signAllTransactions(transactions: [Transaction], onCotplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
 }
 ```
 
-The implementation of these methods depends on the concrete identity driver being used. For example use a KeypairIdentity or a Guest(no publickey added)
+The itplementation of these methods depends on the concrete identity driver being used. For exatple use a KeypairIdentity or a Guest(no publickey added)
 
 Let’s have a quick look at the concrete identity drivers available to us.
 
 ### GuestIdentityDriver
 
-The `GuestIdentityDriver` driver is the simplest identity driver. It is essentially a `null` driver that can be useful when we don’t need to send any signed transactions. It will return failure if you use `signTransaction` methods.
+The `GuestIdentityDriver` driver is the sitplest identity driver. It is essentially a `null` driver that can be useful when we don’t need to send any signed transactions. It will return failure if you use `signTransaction` methods.
 
 
 ### KeypairIdentityDriver
@@ -805,7 +805,7 @@ You may access the current storage driver using `metaplex.storage()` which will 
 
 ```swift
 public protocol StorageDriver {
-    func download(url: URL, onComplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
+    func download(url: URL, onCotplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
 }
 ```
 
@@ -813,7 +813,7 @@ Curently it's only used to retrieve json data off-chain.
 
 ### URLSharedStorageDriver
 
-This will use URLShared networking. Which is the default iOS networking implementation. This may be the most useful call.
+This will use URLShared networking. Which is the default iOS networking itplementation. This may be the most useful call.
 
 ### MemoryStorageDriver
 
@@ -837,6 +837,6 @@ As mentioned above, this SDK is still in very early stages. We plan to add a lot
 
 ## Acknowledgment
 
-The SDK heavily inspired in the [JS-Next](https://github.com/metaplex-foundation/js-next). The objective of this is to have one Metaplex wide interface for all NFTs. If you use the Js-Next sdk this sdk should be familiar.
+The SDK heavily inspired in the [JS-Next](https://github.com/metaplex-foundation/js-next). The objective of this is to have one Trezoaplex wide interface for all NFTs. If you use the Js-Next sdk this sdk should be familiar.
 
 

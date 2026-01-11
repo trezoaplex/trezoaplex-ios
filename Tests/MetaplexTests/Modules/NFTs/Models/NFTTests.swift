@@ -7,17 +7,17 @@
 
 import Foundation
 import XCTest
-import Solana
-@testable import Metaplex
+import Trezoa
+@testable import Trezoaplex
 
 final class NFTTests: XCTestCase {
-    var metaplex: Metaplex!
+    var metaplex: Trezoaplex!
     
     override func setUpWithError() throws {
-        let solanaConnection = SolanaConnectionDriver(endpoint: .mainnetBetaSolana)
-        let solanaIdentityDriver = ReadOnlyIdentityDriver(solanaRPC: solanaConnection.api, publicKey: TEST_PUBLICKEY)
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
+        let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-        metaplex = Metaplex(connection: solanaConnection, identityDriver: solanaIdentityDriver, storageDriver: storageDriver)
+        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
     func testsNFTonChain() {
@@ -36,7 +36,7 @@ final class NFTTests: XCTestCase {
         XCTAssertEqual(nft!.primarySaleHappened, true)
         XCTAssertEqual(nft!.isMutable, true)
         XCTAssertEqual(nft!.editionNonce, 255)
-        XCTAssertEqual(nft!.tokenStandard, MetaplexTokenStandard.FungibleAsset)
+        XCTAssertEqual(nft!.tokenStandard, TrezoaplexTokenStandard.FungibleAsset)
     }
     
     func testsNFTonChain2() {
@@ -55,7 +55,7 @@ final class NFTTests: XCTestCase {
         XCTAssertEqual(nft!.primarySaleHappened, true)
         XCTAssertEqual(nft!.isMutable, false)
         XCTAssertEqual(nft!.editionNonce, 255)
-        XCTAssertEqual(nft!.tokenStandard, MetaplexTokenStandard.NonFungible)
+        XCTAssertEqual(nft!.tokenStandard, TrezoaplexTokenStandard.NonFungible)
         XCTAssertNotNil(nft!.collection)
         XCTAssertEqual(nft!.collection?.key.base58EncodedString, "DSwfRF1jhhu6HpSuzaig1G19kzP73PfLZBPLofkw6fLD")
     }

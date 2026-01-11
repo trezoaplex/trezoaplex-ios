@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 struct AuctionHouseMock: AuctionhouseArgs {
     let auctionHouseDiscriminator: [UInt8] = Auctionhouse.auctionHouseDiscriminator

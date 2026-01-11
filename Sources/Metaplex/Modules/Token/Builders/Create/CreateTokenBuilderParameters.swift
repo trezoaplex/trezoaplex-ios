@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct CreateTokenBuilderParameters {
     let payerSigner: Account

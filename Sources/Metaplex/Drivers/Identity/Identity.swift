@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public protocol IdentityDriver: Account {
     var publicKey: PublicKey { get }

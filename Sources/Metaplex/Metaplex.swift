@@ -1,6 +1,6 @@
-import Solana
+import Trezoa
 
-public class Metaplex {
+public class Trezoaplex {
     let connection: Connection
     private var identityDriver: IdentityDriver
     private var storageDriver: StorageDriver

@@ -7,17 +7,17 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindPurchaseByReceiptOperation = OperationResult<FindPurchaseByReceiptInput, OperationError>
 
 class FindPurchaseByReceiptOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = FindPurchaseByReceiptInput
     typealias O = Purchase
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

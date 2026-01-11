@@ -8,24 +8,24 @@
 import Foundation
 
 import XCTest
-import Solana
-@testable import Metaplex
+import Trezoa
+@testable import Trezoaplex
 
 let mnemonic = ["across", "start", "ancient", "solid", "bid", "sentence", "visit", "old", "have", "hobby", "magic", "bomb", "boring", "grunt", "rule", "extra", "place", "strong", "myth", "episode", "dinner", "thrive", "wave", "decide"]
 
 final class KeypairIdentityDriverTests: XCTestCase {
     
     let account = HotAccount(phrase: mnemonic, derivablePath: .default)!
-    let solanaConnection = SolanaConnectionDriver(endpoint: .mainnetBetaSolana)
+    let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
     var keypairIdentityDriver: KeypairIdentityDriver!
     
     override func setUp() {
-        keypairIdentityDriver = KeypairIdentityDriver(solanaRPC: solanaConnection.api, account: account)
+        keypairIdentityDriver = KeypairIdentityDriver(trezoaRPC: trezoaConnection.api, account: account)
     }
     
     func testSetUpKeypairIdentityDriver() {
-        let solanaConnection = SolanaConnectionDriver(endpoint: .mainnetBetaSolana)
-        let keypairIdentityDriver = KeypairIdentityDriver(solanaRPC: solanaConnection.api, account: HotAccount(phrase: mnemonic, derivablePath: .default)!)
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
+        let keypairIdentityDriver = KeypairIdentityDriver(trezoaRPC: trezoaConnection.api, account: HotAccount(phrase: mnemonic, derivablePath: .default)!)
         XCTAssertEqual(keypairIdentityDriver.publicKey.base58EncodedString, "FJyTK5ggCyWaZoJoQ9YAeRokNZtHbN4UwzeSWa2HxNyy")
     }
     

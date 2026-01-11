@@ -7,17 +7,17 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 typealias CancelBidOperation = OperationResult<CancelBidInput, OperationError>
 
 class CancelBidOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = CancelBidInput
     typealias O = SignatureStatus
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

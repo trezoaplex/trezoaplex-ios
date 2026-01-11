@@ -6,19 +6,19 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindNftsByMintListOperation = OperationResult<[PublicKey], OperationError>
 
 class FindNftsByMintListOnChainOperationHandler: OperationHandler {
 
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
     private let gmaBuilder: GmaBuilder
 
     typealias I = [PublicKey]
     typealias O = [NFT?]
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
         self.gmaBuilder = GmaBuilder(connection: self.metaplex.connection, publicKeys: [], options: nil)
     }

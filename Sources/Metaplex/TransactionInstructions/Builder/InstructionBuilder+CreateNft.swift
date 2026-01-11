@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 extension InstructionBuilder {
     func createNftInstructions(
@@ -39,7 +39,7 @@ extension InstructionBuilder {
             )
             instructions.append(createInstruction)
 
-            let initMintInstruction = SolanaTokenProgram.initializeMintInstruction(
+            let initMintInstruction = TrezoaTokenProgram.initializeMintInstruction(
                 tokenProgramId: PublicKey.tokenProgramId,
                 mint: mint,
                 decimals: 0,
@@ -64,7 +64,7 @@ extension InstructionBuilder {
             )
             instructions.append(associatedInstruction)
 
-            let toMintInstruction = SolanaTokenProgram.mintToInstruction(
+            let toMintInstruction = TrezoaTokenProgram.mintToInstruction(
                 tokenProgramId: TokenProgram.publicKey,
                 mint: mint,
                 destination: associatedAccount,
@@ -75,7 +75,7 @@ extension InstructionBuilder {
         }
 
         let metadata = try! MetadataAccount.pda(mintKey: mint).get()
-        let nftData = MetaplexDataV2(
+        let nftData = TrezoaplexDataV2(
             name: input.name,
             symbol: input.symbol ?? "",
             uri: input.uri,

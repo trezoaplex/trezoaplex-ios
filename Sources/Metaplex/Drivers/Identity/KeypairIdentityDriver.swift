@@ -6,16 +6,16 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 class KeypairIdentityDriver: IdentityDriver {
     internal var publicKey: PublicKey
     private let secretKey: Data
     private let account: HotAccount
-    private let solanaRPC: Api
+    private let trezoaRPC: Api
     
-    init(solanaRPC: Api, account: HotAccount) {
-        self.solanaRPC = solanaRPC
+    init(trezoaRPC: Api, account: HotAccount) {
+        self.trezoaRPC = trezoaRPC
         self.publicKey = account.publicKey
         self.secretKey = account.secretKey
         self.account = account
@@ -49,7 +49,7 @@ class KeypairIdentityDriver: IdentityDriver {
     // MARK: - Send
 
     func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void) {
-        self.solanaRPC.sendTransaction(serializedTransaction: serializedTransaction) { result in
+        self.trezoaRPC.sendTransaction(serializedTransaction: serializedTransaction) { result in
             switch result {
             case .success(let transactionID):
                 onComplete(.success(transactionID))

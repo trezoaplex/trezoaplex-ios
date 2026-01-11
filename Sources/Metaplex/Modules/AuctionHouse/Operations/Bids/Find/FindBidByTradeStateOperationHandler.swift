@@ -7,17 +7,17 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindBidByTradeStateOperation = OperationResult<FindBidByTradeStateInput, OperationError>
 
 class FindBidByTradeStateOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = FindBidByTradeStateInput
     typealias O = Bid
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

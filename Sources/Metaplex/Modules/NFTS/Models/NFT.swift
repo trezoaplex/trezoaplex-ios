@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public class NFT {
     public let metadataAccount: MetadataAccount
@@ -19,12 +19,12 @@ public class NFT {
     public let symbol: String
     public let uri: String
     public let sellerFeeBasisPoints: UInt16
-    public let creators: [MetaplexCreator]
+    public let creators: [TrezoaplexCreator]
     public let primarySaleHappened: Bool
     public let isMutable: Bool
     public let editionNonce: UInt8?
-    public let tokenStandard: MetaplexTokenStandard?
-    public let collection: MetaplexCollection?
+    public let tokenStandard: TrezoaplexTokenStandard?
+    public let collection: TrezoaplexCollection?
 
     public init(metadataAccount: MetadataAccount, masterEditionAccount: MasterEditionAccount?) {
         self.metadataAccount = metadataAccount
@@ -44,7 +44,7 @@ public class NFT {
         self.collection = metadataAccount.collection
     }
     
-    public func metadata(metaplex: Metaplex, onComplete: @escaping (Result<JsonMetadata, Error>) -> Void) {
+    public func metadata(metaplex: Trezoaplex, onComplete: @escaping (Result<JsonMetadata, Error>) -> Void) {
         JsonMetadataTask(metaplex: metaplex, nft: self).use { result in
             switch result {
             case .success(let metadata):

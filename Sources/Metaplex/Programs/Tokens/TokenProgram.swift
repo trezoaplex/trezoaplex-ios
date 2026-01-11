@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public class TokenProgram {
     static let publicKey = PublicKey.tokenProgramId

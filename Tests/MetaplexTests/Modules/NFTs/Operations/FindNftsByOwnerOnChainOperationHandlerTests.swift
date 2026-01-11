@@ -7,17 +7,17 @@
 
 import Foundation
 import XCTest
-import Solana
-@testable import Metaplex
+import Trezoa
+@testable import Trezoaplex
 
 final class FindNftsByOwnerOnChainOperationHandlerTests: XCTestCase {
-    var metaplex: Metaplex!
+    var metaplex: Trezoaplex!
     
     override func setUpWithError() throws {
-        let solanaConnection = SolanaConnectionDriver(endpoint: .devnetSolana)
-        let solanaIdentityDriver = ReadOnlyIdentityDriver(solanaRPC: solanaConnection.api, publicKey: TEST_PUBLICKEY)
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .devnetTrezoa)
+        let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = MemoryStorageDriver()
-        metaplex = Metaplex(connection: solanaConnection, identityDriver: solanaIdentityDriver, storageDriver: storageDriver)
+        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
     func testFindNftsByOwnerOperation(){

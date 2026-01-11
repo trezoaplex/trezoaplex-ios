@@ -8,12 +8,12 @@
 import Foundation
 import CandyMachineCore
 import Foundation
-import Solana
+import Trezoa
 
 public class CandyMachineV3Client {
-    let metaplex: Metaplex
+    let metaplex: Trezoaplex
     
-    public init(metaplex: Metaplex) {
+    public init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
     

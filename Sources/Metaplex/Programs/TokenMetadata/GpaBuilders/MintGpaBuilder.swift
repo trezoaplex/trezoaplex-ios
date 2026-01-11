@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 class MintGpaBuilder: TokenProgramGpaBuilder {
     func whereDoesntHaveMintAuthority() -> MintGpaBuilder {

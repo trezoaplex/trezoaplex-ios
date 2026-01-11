@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct FindNftsByCandyMachineInput {
     let candyMachine: PublicKey
@@ -17,12 +17,12 @@ typealias FindNftsByCandyMachineOperation = OperationResult<FindNftsByCandyMachi
 
 let candyMachineId = PublicKey(string: "cndy3Z4yapfJBmL3ShUp5exZKqR3z33thTzeNMm2gRZ")!
 class FindNftsByCandyMachineOnChainOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = FindNftsByCandyMachineInput
     typealias O = [NFT?]
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

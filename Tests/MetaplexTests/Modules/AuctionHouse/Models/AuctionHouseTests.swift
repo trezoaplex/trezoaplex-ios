@@ -7,10 +7,10 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 import XCTest
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 final class AuctionHouseTests: XCTestCase {
     func testAuctionHousePda() {

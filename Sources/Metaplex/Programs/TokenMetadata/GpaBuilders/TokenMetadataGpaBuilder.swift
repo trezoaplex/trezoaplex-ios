@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 class TokenMetadataGpaBuilder: GpaBuilder {
     var connection: Connection

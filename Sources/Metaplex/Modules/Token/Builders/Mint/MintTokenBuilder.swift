@@ -6,13 +6,13 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 extension TransactionBuilder {
     static func mintTokenBuilder(parameters: MintTokenBuilderParameters) -> TransactionBuilder {
         // MARK: - Mint Instruction
 
-        let mintInstruction = SolanaTokenProgram.mintToInstruction(
+        let mintInstruction = TrezoaTokenProgram.mintToInstruction(
             tokenProgramId: parameters.tokenProgramId,
             mint: parameters.mint,
             destination: parameters.destination,

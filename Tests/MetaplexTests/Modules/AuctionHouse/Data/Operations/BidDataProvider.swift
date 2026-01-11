@@ -7,14 +7,14 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct BidDataProvider {
     @discardableResult
     static func createBid(
-        _ metaplex: Metaplex,
+        _ metaplex: Trezoaplex,
         auctionHouse: AuctionhouseArgs,
         mintAccount: PublicKey,
         buyer: Account? = nil,
@@ -44,7 +44,7 @@ struct BidDataProvider {
         return try? result?.get()
     }
 
-    static func findBidByReceipt(_ metaplex: Metaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Bid? {
+    static func findBidByReceipt(_ metaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Bid? {
         var result: Result<Bid, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -62,7 +62,7 @@ struct BidDataProvider {
         return try? result?.get()
     }
 
-    static func findBidByTradeState(_ metaplex: Metaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Bid? {
+    static func findBidByTradeState(_ metaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Bid? {
         var result: Result<Bid, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -80,7 +80,7 @@ struct BidDataProvider {
         return try? result?.get()
     }
 
-    static func findBidsBy(_ metaplex: Metaplex, type: BidPublicKeyType, auctionHouse: AuctionhouseArgs) -> [Bidreceipt] {
+    static func findBidsBy(_ metaplex: Trezoaplex, type: BidPublicKeyType, auctionHouse: AuctionhouseArgs) -> [Bidreceipt] {
         var result: Result<[Bidreceipt], OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -98,7 +98,7 @@ struct BidDataProvider {
         return (try? result?.get()) ?? []
     }
 
-    static func loadBid(_ metaplex: Metaplex, bid: LazyBid) -> Bid? {
+    static func loadBid(_ metaplex: Trezoaplex, bid: LazyBid) -> Bid? {
         var result: Result<Bid, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -114,7 +114,7 @@ struct BidDataProvider {
         return try? result?.get()
     }
 
-    static func cancelBid(_ metaplex: Metaplex, auctionHouse: AuctionhouseArgs, bid: Bid) -> SignatureStatus? {
+    static func cancelBid(_ metaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, bid: Bid) -> SignatureStatus? {
         var result: Result<SignatureStatus, OperationError>?
 
         let lock = RunLoopSimpleLock()

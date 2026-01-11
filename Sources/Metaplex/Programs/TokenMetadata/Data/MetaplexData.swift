@@ -7,12 +7,12 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
-public struct MetaplexData: BorshCodable, BufferLayout {
+public struct TrezoaplexData: BorshCodable, BufferLayout {
     public static var BUFFER_LENGTH: UInt64 = 10
 
-    public init(name: String, symbol: String, uri: String, sellerFeeBasisPoints: UInt16, hasCreators: Bool, addressCount: UInt32, creators: [MetaplexCreator]) {
+    public init(name: String, symbol: String, uri: String, sellerFeeBasisPoints: UInt16, hasCreators: Bool, addressCount: UInt32, creators: [TrezoaplexCreator]) {
         self.name = name
         self.symbol = symbol
         self.uri = uri
@@ -28,7 +28,7 @@ public struct MetaplexData: BorshCodable, BufferLayout {
     public let sellerFeeBasisPoints: UInt16
     public let hasCreators: Bool
     public let addressCount: UInt32
-    public let creators: [MetaplexCreator]
+    public let creators: [TrezoaplexCreator]
 
     public init(from reader: inout BinaryReader) throws {
         self.name = try .init(from: &reader).trimmingCharacters(in: CharacterSet(charactersIn: "\0").union(.whitespacesAndNewlines))
@@ -36,11 +36,11 @@ public struct MetaplexData: BorshCodable, BufferLayout {
         self.uri = try .init(from: &reader).trimmingCharacters(in: CharacterSet(charactersIn: "\0").union(.whitespacesAndNewlines))
         self.sellerFeeBasisPoints = try .init(from: &reader)
         self.hasCreators = try .init(from: &reader)
-        var creatorsArray: [MetaplexCreator] = []
+        var creatorsArray: [TrezoaplexCreator] = []
         if self.hasCreators {
             let addressCount: UInt32 = try .init(from: &reader)
             for _ in 0..<addressCount {
-                let creator: MetaplexCreator = try .init(from: &reader)
+                let creator: TrezoaplexCreator = try .init(from: &reader)
                 creatorsArray.append(creator)
             }
 

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct MintTokenBuilderParameters {
     let payerSigner: Account

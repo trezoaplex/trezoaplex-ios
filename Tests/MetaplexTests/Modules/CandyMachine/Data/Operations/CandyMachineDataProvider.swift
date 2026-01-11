@@ -7,12 +7,12 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct CandyMachineDataProvider {
-    static func create(_ metaplex: Metaplex) -> CandyMachine? {
+    static func create(_ metaplex: Trezoaplex) -> CandyMachine? {
         var result: Result<CandyMachine, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -39,7 +39,7 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func createTest(_ metaplex: Metaplex, candyMachine: CandyMachine) -> SignatureStatus? {
+    static func createTest(_ metaplex: Trezoaplex, candyMachine: CandyMachine) -> SignatureStatus? {
         var result: Result<SignatureStatus, Error>?
 
         let lock = RunLoopSimpleLock()
@@ -79,7 +79,7 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func mintCandyMachine(_ metaplex: Metaplex, candyMachine: CandyMachine) -> NFT? {
+    static func mintCandyMachine(_ metaplex: Trezoaplex, candyMachine: CandyMachine) -> NFT? {
         var result: Result<NFT, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -97,7 +97,7 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func findCandyMachineByAddress(_ metaplex: Metaplex, address: PublicKey) -> CandyMachine? {
+    static func findCandyMachineByAddress(_ metaplex: Trezoaplex, address: PublicKey) -> CandyMachine? {
         var result: Result<CandyMachine, OperationError>?
 
         let lock = RunLoopSimpleLock()

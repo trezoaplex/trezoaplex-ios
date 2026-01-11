@@ -6,14 +6,14 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 extension TransactionBuilder {
     static func createTokenBuilder(parameters: CreateTokenBuilderParameters) -> TransactionBuilder {
         if let accountSigner = parameters.newAccountSigner {
             // MARK: - Initialize Instruction
             
-            let initializeInstruction = SolanaTokenProgram.initializeAccountInstruction(
+            let initializeInstruction = TrezoaTokenProgram.initializeAccountInstruction(
                 programId: parameters.programId,
                 account: accountSigner.publicKey,
                 mint: parameters.mint,

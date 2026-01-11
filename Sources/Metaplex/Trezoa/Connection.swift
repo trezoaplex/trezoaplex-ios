@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public protocol Connection {
     var api: Api { get }
@@ -44,9 +44,9 @@ public protocol Connection {
     )
 }
 
-public class SolanaConnectionDriver: Connection {
+public class TrezoaConnectionDriver: Connection {
     @available(*, deprecated)
-    public var solanaRPC: Api {
+    public var trezoaRPC: Api {
         api
     }
 

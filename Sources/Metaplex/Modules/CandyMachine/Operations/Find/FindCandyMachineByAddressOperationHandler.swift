@@ -7,17 +7,17 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindCandyMachineByAddressOperation = OperationResult<PublicKey, OperationError>
 
 class FindCandyMachineByAddressOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = PublicKey
     typealias O = CandyMachine
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

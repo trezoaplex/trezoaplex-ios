@@ -7,9 +7,9 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
-public struct MetaplexDataV2: BorshCodable, BufferLayout {
+public struct TrezoaplexDataV2: BorshCodable, BufferLayout {
     public static var BUFFER_LENGTH: UInt64 = 10
 
     public init(
@@ -19,9 +19,9 @@ public struct MetaplexDataV2: BorshCodable, BufferLayout {
         sellerFeeBasisPoints: UInt16,
         hasCreators: Bool,
         addressCount: UInt32,
-        creators: [MetaplexCreator],
-        collection: MetaplexCollection? = nil,
-        uses: MetaplexUses?
+        creators: [TrezoaplexCreator],
+        collection: TrezoaplexCollection? = nil,
+        uses: TrezoaplexUses?
     ) {
         self.name = name
         self.symbol = symbol
@@ -40,9 +40,9 @@ public struct MetaplexDataV2: BorshCodable, BufferLayout {
     public let sellerFeeBasisPoints: UInt16
     public let hasCreators: Bool
     public let addressCount: UInt32
-    public let creators: [MetaplexCreator]
-    public let collection: MetaplexCollection?
-    public let uses: MetaplexUses?
+    public let creators: [TrezoaplexCreator]
+    public let collection: TrezoaplexCollection?
+    public let uses: TrezoaplexUses?
 
     public init(from reader: inout BinaryReader) throws {
         self.name = try .init(from: &reader).trimmingCharacters(in: CharacterSet(charactersIn: "\0").union(.whitespacesAndNewlines))
@@ -51,11 +51,11 @@ public struct MetaplexDataV2: BorshCodable, BufferLayout {
         self.sellerFeeBasisPoints = try .init(from: &reader)
         self.hasCreators = try .init(from: &reader)
 
-        var creatorsArray: [MetaplexCreator] = []
+        var creatorsArray: [TrezoaplexCreator] = []
         if self.hasCreators {
             let addressCount: UInt32 = try .init(from: &reader)
             for _ in 0..<addressCount {
-                let creator: MetaplexCreator = try .init(from: &reader)
+                let creator: TrezoaplexCreator = try .init(from: &reader)
                 creatorsArray.append(creator)
             }
         }

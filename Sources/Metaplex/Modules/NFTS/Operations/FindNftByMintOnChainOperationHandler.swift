@@ -6,17 +6,17 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindNftByMintOperation = OperationResult<PublicKey, OperationError>
 
 class FindNftByMintOnChainOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = PublicKey
     typealias O = NFT
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

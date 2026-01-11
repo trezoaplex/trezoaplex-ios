@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct GmaBuilderOptions {
     let chunkSize: Int?

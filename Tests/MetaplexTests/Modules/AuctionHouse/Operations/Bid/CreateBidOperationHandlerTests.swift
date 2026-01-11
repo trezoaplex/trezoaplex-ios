@@ -13,14 +13,14 @@
 
 //import AuctionHouse
 //import Foundation
-//import Solana
+//import Trezoa
 //import XCTest
 //
-//@testable import Metaplex
+//@testable import Trezoaplex
 //
 //final class CreateBidOperationTests: XCTestCase {
 //    func testCreateBidOperation() {
-//        let metaplex = TestDataProvider.createMetaplex()
+//        let metaplex = TestDataProvider.createTrezoaplex()
 //        guard let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(metaplex)
 //        else { return XCTFail("Couldn't create auction house") }
 //
@@ -36,7 +36,7 @@
 //    }
 //
 //    func testCreateBidWithBuyer() {
-//        let metaplex = TestDataProvider.createMetaplex()
+//        let metaplex = TestDataProvider.createTrezoaplex()
 //        guard let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(metaplex)
 //        else { return XCTFail("Couldn't create auction house") }
 //

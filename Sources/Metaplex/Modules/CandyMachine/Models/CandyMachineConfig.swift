@@ -7,7 +7,7 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 public enum CreatorState {
     case creators([Creator])

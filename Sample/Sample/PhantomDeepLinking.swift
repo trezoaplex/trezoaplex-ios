@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import Solana
+import Trezoa
 import TweetNacl
 import CryptoKit
 

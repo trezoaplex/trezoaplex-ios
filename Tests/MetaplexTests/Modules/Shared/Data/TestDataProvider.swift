@@ -6,25 +6,25 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct TestDataProvider {
-    static func createMetaplex() -> Metaplex {
+    static func createTrezoaplex() -> Trezoaplex {
         let account = HotAccount()!
         let url = URL(string: "http://127.0.0.1:8899")!
-        let connection = SolanaConnectionDriver(endpoint: .init(url: url, urlWebSocket: url, network: .testnet))
-        let identityDriver = KeypairIdentityDriver(solanaRPC: connection.api, account: account)
+        let connection = TrezoaConnectionDriver(endpoint: .init(url: url, urlWebSocket: url, network: .testnet))
+        let identityDriver = KeypairIdentityDriver(trezoaRPC: connection.api, account: account)
         let storageDriver = MemoryStorageDriver()
 
-        let metaplex = Metaplex(connection: connection, identityDriver: identityDriver, storageDriver: storageDriver)
+        let metaplex = Trezoaplex(connection: connection, identityDriver: identityDriver, storageDriver: storageDriver)
         airDropFunds(metaplex)
 
         return metaplex
     }
 
-    static func createNft(_ metaplex: Metaplex, mintAccount: AccountState) -> NFT? {
+    static func createNft(_ metaplex: Trezoaplex, mintAccount: AccountState) -> NFT? {
         let input = CreateNftInput(
             mintAccountState: mintAccount,
             account: metaplex.identity(),
@@ -53,7 +53,7 @@ struct TestDataProvider {
         return try? result?.get()
     }
 
-    static func findNft(_ metaplex: Metaplex, mint: PublicKey) -> NFT? {
+    static func findNft(_ metaplex: Trezoaplex, mint: PublicKey) -> NFT? {
         var result: Result<NFT, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -70,7 +70,7 @@ struct TestDataProvider {
     }
 
     @discardableResult
-    static func airDropFunds(_ metaplex: Metaplex, account publicKey: PublicKey? = nil) -> String? {
+    static func airDropFunds(_ metaplex: Trezoaplex, account publicKey: PublicKey? = nil) -> String? {
         let account = publicKey ?? metaplex.identity().publicKey
         
         var result: Result<String, Error>?

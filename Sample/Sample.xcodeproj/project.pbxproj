@@ -17,7 +17,7 @@
 		B7968E552832DFC800F2F82A /* SampleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7968E542832DFC800F2F82A /* SampleTests.swift */; };
 		B7968E5F2832DFC900F2F82A /* SampleUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7968E5E2832DFC800F2F82A /* SampleUITests.swift */; };
 		B7968E612832DFC900F2F82A /* SampleUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7968E602832DFC900F2F82A /* SampleUITestsLaunchTests.swift */; };
-		B7968E7A2832F7D600F2F82A /* Metaplex in Frameworks */ = {isa = PBXBuildFile; productRef = B7968E792832F7D600F2F82A /* Metaplex */; };
+		B7968E7A2832F7D600F2F82A /* Trezoaplex in Frameworks */ = {isa = PBXBuildFile; productRef = B7968E792832F7D600F2F82A /* Trezoaplex */; };
 		B79BF1972835C93D00E45723 /* NFTCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79BF1962835C93D00E45723 /* NFTCollectionViewCell.swift */; };
 		B7E55C832858DBB60017B329 /* LogInViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E55C822858DBB60017B329 /* LogInViewController.swift */; };
 		B7E55C852858DCED0017B329 /* PhantomDeepLinking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E55C842858DCED0017B329 /* PhantomDeepLinking.swift */; };
@@ -65,7 +65,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B77F947F28368E9A0039A904 /* Kingfisher in Frameworks */,
-				B7968E7A2832F7D600F2F82A /* Metaplex in Frameworks */,
+				B7968E7A2832F7D600F2F82A /* Trezoaplex in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -165,7 +165,7 @@
 			);
 			name = Sample;
 			packageProductDependencies = (
-				B7968E792832F7D600F2F82A /* Metaplex */,
+				B7968E792832F7D600F2F82A /* Trezoaplex */,
 				B77F947E28368E9A0039A904 /* Kingfisher */,
 			);
 			productName = Sample;
@@ -485,7 +485,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.metaplex.Sample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "Metaplex Sample (DEV)";
+				PROVISIONING_PROFILE_SPECIFIER = "Trezoaplex Sample (DEV)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -515,7 +515,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.metaplex.Sample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "Metaplex Sample (DEV)";
+				PROVISIONING_PROFILE_SPECIFIER = "Trezoaplex Sample (DEV)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -660,10 +660,10 @@
 			package = B77F947D28368E990039A904 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
 		};
-		B7968E792832F7D600F2F82A /* Metaplex */ = {
+		B7968E792832F7D600F2F82A /* Trezoaplex */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = B7968E782832F7D600F2F82A /* XCRemoteSwiftPackageReference "metaplex-ios" */;
-			productName = Metaplex;
+			productName = Trezoaplex;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

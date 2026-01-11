@@ -6,12 +6,12 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 struct InstructionBuilder {
-    let metaplex: Metaplex
+    let metaplex: Trezoaplex
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 }

@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 public struct CreateMetadataAccountV3InstructionAccounts {
     let metadata: PublicKey
@@ -22,11 +22,11 @@ public struct CreateMetadataAccountV3InstructionAccounts {
 public struct CreateMetadataAccountV3InstructionData: BorshCodable, BufferLayout {
     public static var BUFFER_LENGTH: UInt64 = 10
 
-    public let data: MetaplexDataV2
+    public let data: TrezoaplexDataV2
     public let isMutable: Bool
-    public let collectionDetails: MetaplexCollectionDetails?
+    public let collectionDetails: TrezoaplexCollectionDetails?
 
-    public init(data: MetaplexDataV2, isMutable: Bool, collectionDetails: MetaplexCollectionDetails?) {
+    public init(data: TrezoaplexDataV2, isMutable: Bool, collectionDetails: TrezoaplexCollectionDetails?) {
         self.data = data
         self.isMutable = isMutable
         self.collectionDetails = collectionDetails

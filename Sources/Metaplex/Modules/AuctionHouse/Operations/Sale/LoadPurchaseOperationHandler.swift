@@ -6,17 +6,17 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias LoadPurchaseOperation = OperationResult<LazyPurchase, OperationError>
 
 class LoadPurchaseOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = LazyPurchase
     typealias O = Purchase
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

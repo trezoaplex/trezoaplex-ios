@@ -6,17 +6,17 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias LoadBidOperation = OperationResult<LazyBid, OperationError>
 
 class LoadBidOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = LazyBid
     typealias O = Bid
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

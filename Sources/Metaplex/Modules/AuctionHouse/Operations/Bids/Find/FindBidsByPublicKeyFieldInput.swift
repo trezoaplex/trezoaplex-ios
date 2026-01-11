@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 public enum BidPublicKeyType {
     case buyer(PublicKey)

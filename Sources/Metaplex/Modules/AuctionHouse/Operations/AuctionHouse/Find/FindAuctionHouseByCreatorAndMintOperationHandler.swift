@@ -11,12 +11,12 @@ import Foundation
 typealias FindAuctionHouseByCreatorAndMintOperation = OperationResult<FindAuctionHouseByCreatorAndMintInput, OperationError>
 
 class FindAuctionHouseByCreatorAndMintOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = FindAuctionHouseByCreatorAndMintInput
     typealias O = Auctionhouse
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

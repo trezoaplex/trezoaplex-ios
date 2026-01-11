@@ -1,24 +1,24 @@
 import XCTest
-import Solana
-@testable import Metaplex
+import Trezoa
+@testable import Trezoaplex
 
 let TEST_PUBLICKEY = PublicKey(string: "Geh5Ss5knQGym81toYGXDbH3MFU2JCMK7E4QyeBHor1b")!
 
-final class MetaplexTests: XCTestCase {
-    var metaplex: Metaplex!
+final class TrezoaplexTests: XCTestCase {
+    var metaplex: Trezoaplex!
     
     override func setUpWithError() throws {
-        let solanaConnection = SolanaConnectionDriver(endpoint: .mainnetBetaSolana)
-        let solanaIdentityDriver = ReadOnlyIdentityDriver(solanaRPC: solanaConnection.api, publicKey: TEST_PUBLICKEY)
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
+        let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = MemoryStorageDriver()
-        metaplex = Metaplex(connection: solanaConnection, identityDriver: solanaIdentityDriver, storageDriver: storageDriver)
+        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
-    func testSetUpMetaplex() {
-        let solanaConnection = SolanaConnectionDriver(endpoint: .mainnetBetaSolana)
-        let solanaIdentityDriver = ReadOnlyIdentityDriver(solanaRPC: solanaConnection.api, publicKey: TEST_PUBLICKEY)
+    func testSetUpTrezoaplex() {
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
+        let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = MemoryStorageDriver()
-        let metaplex = Metaplex(connection: solanaConnection, identityDriver: solanaIdentityDriver, storageDriver: storageDriver)
+        let metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
         XCTAssertNotNil(metaplex)
     }
     

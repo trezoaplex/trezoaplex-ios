@@ -7,25 +7,25 @@
 
 import Foundation
 import XCTest
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 final class CreateNftOnChainOperationTests: XCTestCase {
     var account: HotAccount!
     var mintAccount: HotAccount!
-    var metaplex: Metaplex!
+    var metaplex: Trezoaplex!
 
     override func setUpWithError() throws {
         let phrase: [String] = "siege amazing camp income refuse struggle feed kingdom lawn champion velvet crystal stomach trend hen uncover roast nasty until hidden crumble city bag minute".components(separatedBy: " ")
         account = HotAccount(phrase: phrase)!
         mintAccount = HotAccount()
 
-        let solanaConnection = SolanaConnectionDriver(endpoint: .devnetSolana)
-        let solanaIdentityDriver = KeypairIdentityDriver(solanaRPC: solanaConnection.api, account: account)
+        let trezoaConnection = TrezoaConnectionDriver(endpoint: .devnetTrezoa)
+        let trezoaIdentityDriver = KeypairIdentityDriver(trezoaRPC: trezoaConnection.api, account: account)
         let storageDriver = MemoryStorageDriver()
 
-        metaplex = Metaplex(connection: solanaConnection, identityDriver: solanaIdentityDriver, storageDriver: storageDriver)
+        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
 
     func testCreateNftOnChainOperation() {

@@ -7,17 +7,17 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 typealias CreateCandyMachineOperation = OperationResult<CreateCandyMachineInput, OperationError>
 
 class CreateCandyMachineOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = CreateCandyMachineInput
     typealias O = CandyMachine
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

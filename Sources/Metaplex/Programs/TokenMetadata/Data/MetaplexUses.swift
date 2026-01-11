@@ -1,5 +1,5 @@
 //
-//  MetaplexUses.swift
+//  TrezoaplexUses.swift
 //  
 //
 //  Created by Michael J. Huber Jr. on 9/12/22.
@@ -7,7 +7,7 @@
 
 import Beet
 import Foundation
-import Solana
+import Trezoa
 
 public enum UseMethod: UInt8, Codable {
     case burn
@@ -15,7 +15,7 @@ public enum UseMethod: UInt8, Codable {
     case single
 }
 
-public struct MetaplexUses: BorshCodable, BufferLayout {
+public struct TrezoaplexUses: BorshCodable, BufferLayout {
     public static var BUFFER_LENGTH: UInt64 = 18
 
     public let useMethod: UseMethod

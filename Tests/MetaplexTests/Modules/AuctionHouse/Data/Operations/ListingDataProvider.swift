@@ -7,12 +7,12 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct ListingDataProvider {
-    static func createListing(_ metaplex: Metaplex, auctionHouse: AuctionhouseArgs, mintAccount: PublicKey) -> Listing? {
+    static func createListing(_ metaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, mintAccount: PublicKey) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -30,7 +30,7 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func findListingByReceipt(_ metaplex: Metaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Listing? {
+    static func findListingByReceipt(_ metaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -48,7 +48,7 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func loadListing(_ metaplex: Metaplex, listing: LazyListing) -> Listing? {
+    static func loadListing(_ metaplex: Trezoaplex, listing: LazyListing) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -64,7 +64,7 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func cancelListing(_ metaplex: Metaplex, auctionHouse: AuctionhouseArgs, listing: Listing) -> SignatureStatus? {
+    static func cancelListing(_ metaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, listing: Listing) -> SignatureStatus? {
         var result: Result<SignatureStatus, OperationError>?
 
         let lock = RunLoopSimpleLock()

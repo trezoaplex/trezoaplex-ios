@@ -7,7 +7,7 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 extension TransactionBuilder {
     static func mintCandyMachineBuilder(parameters: MintCandyMachineBuilderParameters) -> TransactionBuilder {

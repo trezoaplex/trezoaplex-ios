@@ -1,6 +1,6 @@
 import CandyMachineCore
 import Foundation
-import Solana
+import Trezoa
 
 public struct CandyMachineV3 {
     // MARK: - Initialization

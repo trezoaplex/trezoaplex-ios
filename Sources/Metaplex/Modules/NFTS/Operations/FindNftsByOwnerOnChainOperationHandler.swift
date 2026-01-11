@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 typealias FindNftsByOwnerOperation = OperationResult<PublicKey, OperationError>
 
@@ -15,8 +15,8 @@ class FindNftsByOwnerOnChainOperationHandler: OperationHandler {
     typealias O = [NFT?]
     private var tokenGpaBuilder: TokenGpaBuilder?
 
-    var metaplex: Metaplex
-    init(metaplex: Metaplex) {
+    var metaplex: Trezoaplex
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

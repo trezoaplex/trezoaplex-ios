@@ -7,12 +7,12 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
-@testable import Metaplex
+@testable import Trezoaplex
 
 struct PurchaseDataProvider {
-    static func executeSale(_ metaplex: Metaplex, bid: Bid, listing: Listing, auctionHouse: AuctionhouseArgs) -> Purchase? {
+    static func executeSale(_ metaplex: Trezoaplex, bid: Bid, listing: Listing, auctionHouse: AuctionhouseArgs) -> Purchase? {
         var result: Result<Purchase, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -30,7 +30,7 @@ struct PurchaseDataProvider {
         return try? result?.get()
     }
 
-    static func findPurchaseByReceipt(_ metaplex: Metaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Purchase? {
+    static func findPurchaseByReceipt(_ metaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Purchase? {
         var result: Result<Purchase, OperationError>?
 
         let lock = RunLoopSimpleLock()
@@ -48,7 +48,7 @@ struct PurchaseDataProvider {
         return try? result?.get()
     }
 
-    static func loadPurchase(_ metaplex: Metaplex, purchase: LazyPurchase) -> Purchase? {
+    static func loadPurchase(_ metaplex: Trezoaplex, purchase: LazyPurchase) -> Purchase? {
         var result: Result<Purchase, OperationError>?
 
         let lock = RunLoopSimpleLock()

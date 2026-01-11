@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public enum AccountState {
     case new(Account)
@@ -31,21 +31,21 @@ public struct CreateNftInput {
     let sellerFeeBasisPoints: UInt16
     let hasCreators: Bool
     let addressCount: UInt32
-    let creators: [MetaplexCreator]
-    let collection: MetaplexCollection? = nil
-    let uses: MetaplexUses? = nil
+    let creators: [TrezoaplexCreator]
+    let collection: TrezoaplexCollection? = nil
+    let uses: TrezoaplexUses? = nil
     let isMutable: Bool
 }
 
 typealias CreateNftOperation = OperationResult<CreateNftInput, OperationError>
 
 class CreateNftOnChainOperationHandler: OperationHandler {
-    var metaplex: Metaplex
+    var metaplex: Trezoaplex
 
     typealias I = CreateNftInput
     typealias O = NFT
 
-    init(metaplex: Metaplex) {
+    init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

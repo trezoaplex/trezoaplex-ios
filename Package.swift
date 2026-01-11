@@ -4,13 +4,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "Metaplex",
+    name: "Trezoaplex",
     platforms: [.iOS(.v11),.macOS(.v10_12)],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
-            name: "Metaplex",
-            targets: ["Metaplex"]),
+            name: "Trezoaplex",
+            targets: ["Trezoaplex"]),
     ],
     dependencies: [
         .package(url: "https://github.com/metaplex-foundation/metaplex-swift-program-library", branch: "main")
@@ -19,7 +19,7 @@ let package = Package(
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
-            name: "Metaplex",
+            name: "Trezoaplex",
             dependencies: [
                 .product(name: "AuctionHouse", package: "metaplex-swift-program-library"),
                 .product(name: "CandyMachine", package: "metaplex-swift-program-library"),
@@ -27,7 +27,7 @@ let package = Package(
                 .product(name: "CandyMachineCore", package: "metaplex-swift-program-library")
             ]),
         .testTarget(
-            name: "MetaplexTests",
-            dependencies: ["Metaplex"]),
+            name: "TrezoaplexTests",
+            dependencies: ["Trezoaplex"]),
     ]
 )

@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 public struct Listing {
     let listingReceipt: LazyListing

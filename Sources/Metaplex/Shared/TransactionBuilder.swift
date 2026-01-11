@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 class TransactionBuilder {
     struct InstructionWithSigner {
@@ -60,7 +60,7 @@ class TransactionBuilder {
 
     // MARK: - Send and Confirm
 
-    func sendAndConfirm(metaplex: Metaplex, onComplete: @escaping (Result<SignatureStatus, Error>) -> Void) {
+    func sendAndConfirm(metaplex: Trezoaplex, onComplete: @escaping (Result<SignatureStatus, Error>) -> Void) {
         metaplex.connection.serializeTransaction(
             instructions: getInstructions(),
             recentBlockhash: nil,
@@ -96,7 +96,7 @@ class TransactionBuilder {
     }
 
     private func sendTransaction(
-        metaplex: Metaplex,
+        metaplex: Trezoaplex,
         serializedTransaction: String,
         onComplete: @escaping (Result<TransactionID, IdentityDriverError>) -> Void
     ) {
@@ -114,7 +114,7 @@ class TransactionBuilder {
     }
 
     private func confirmTransaction(
-        metaplex: Metaplex,
+        metaplex: Trezoaplex,
         signature: String,
         onComplete: @escaping (Result<SignatureStatus, Error>) -> Void
     ) {

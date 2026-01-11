@@ -7,12 +7,12 @@
 
 import CandyMachine
 import Foundation
-import Solana
+import Trezoa
 
 public class CandyMachineClient {
-    let metaplex: Metaplex
+    let metaplex: Trezoaplex
 
-    public init(metaplex: Metaplex) {
+    public init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

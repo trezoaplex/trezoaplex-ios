@@ -6,13 +6,13 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public class GuestIdentityDriver: IdentityDriver {
-    private let solanaRPC: Api
+    private let trezoaRPC: Api
     public let publicKey: PublicKey
-    public init(solanaRPC: Api) {
-        self.solanaRPC = solanaRPC
+    public init(trezoaRPC: Api) {
+        self.trezoaRPC = trezoaRPC
         self.publicKey = PublicKey.default
     }
 
@@ -33,7 +33,7 @@ public class GuestIdentityDriver: IdentityDriver {
     // MARK: - Send
 
     public func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void) {
-        self.solanaRPC.sendTransaction(serializedTransaction: serializedTransaction) { result in
+        self.trezoaRPC.sendTransaction(serializedTransaction: serializedTransaction) { result in
             switch result {
             case .success(let transactionID):
                 onComplete(.success(transactionID))

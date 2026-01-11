@@ -6,12 +6,12 @@
 //
 
 import Foundation
-import Solana
+import Trezoa
 
 public class NftClient {
-    let metaplex: Metaplex
+    let metaplex: Trezoaplex
 
-    public init(metaplex: Metaplex) {
+    public init(metaplex: Trezoaplex) {
         self.metaplex = metaplex
     }
 

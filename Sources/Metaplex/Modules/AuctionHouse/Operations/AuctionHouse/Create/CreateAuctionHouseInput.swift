@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 struct CreateAuctionHouseInput {
     let sellerFeeBasisPoints: UInt16

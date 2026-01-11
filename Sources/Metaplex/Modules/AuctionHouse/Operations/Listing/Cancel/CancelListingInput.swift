@@ -7,7 +7,7 @@
 
 import AuctionHouse
 import Foundation
-import Solana
+import Trezoa
 
 struct CancelListingInput {
     let auctioneerAuthority: Account?
