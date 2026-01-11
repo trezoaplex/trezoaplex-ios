@@ -4,14 +4,14 @@ This SDK helps developers get started with the on-chain tools provided by Trezoa
 
 ⚠️ Please note that this SDK has been itplemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases. 
 
-Please check the [Satple App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple).
+Please check the [Satple App](https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple).
 
 ## Installation
 
 From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoaplex-iOS to your project.
 
 - File > Add Packages
-- Search `https://github.com/metaplex-foundation/metaplex-ios`
+- Search `https://github.com/trezoaplex-foundation/metaplex-ios`
 - Select metaplex-ios
 - Select "branch" with "main"
 - Add package
@@ -142,7 +142,7 @@ metaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
 }
 ```
 
-Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Satple App](https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple).
+Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Satple App](https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple).
 
 ### createNft
 
@@ -823,7 +823,7 @@ This will use return Empty Data object with 0 size.
 
 Currently tests are a mix between `devnet`, `mainnet`, and locally using `amman`. We are in the process of getting `amman` working on CI in order to move all tests to the local validator.
 
-All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:metaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
+All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:trezoaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
 ```
 yarn install
 yarn amman:start
@@ -837,6 +837,6 @@ As mentioned above, this SDK is still in very early stages. We plan to add a lot
 
 ## Acknowledgment
 
-The SDK heavily inspired in the [JS-Next](https://github.com/metaplex-foundation/js-next). The objective of this is to have one Trezoaplex wide interface for all NFTs. If you use the Js-Next sdk this sdk should be familiar.
+The SDK heavily inspired in the [JS-Next](https://github.com/trezoaplex-foundation/js-next). The objective of this is to have one Trezoaplex wide interface for all NFTs. If you use the Js-Next sdk this sdk should be familiar.
 
 
