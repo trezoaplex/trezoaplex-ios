@@ -4,15 +4,15 @@ This SDK helps developers get started with the on-chain tools provided by Trezoa
 
 ⚠️ Please note that this SDK has been itplemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases. 
 
-Please check the [Satple App](https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple).
+Please check the [Satple App](https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple).
 
 ## Installation
 
 From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoaplex-iOS to your project.
 
 - File > Add Packages
-- Search `https://github.com/trezoaplex-foundation/metaplex-ios`
-- Select metaplex-ios
+- Search `https://github.com/trezoaplex-foundation/trezoaplex-ios`
+- Select trezoaplex-ios
 - Select "branch" with "main"
 - Add package
 
@@ -34,7 +34,7 @@ You can customise who the SDK should interact on behalf of and which storage pro
 let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
 let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
+let trezoaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # Usage
@@ -61,7 +61,7 @@ The `findByMint` method accepts a `mint` public key and returns NFT object..
 ```swift
 let ownerPublicKey = PublicKey(string: "HG2gLyDxmYGUfNWnvf81bJQj38twnF2aQivpkxficJbn")!
 
-let nft = metaplex.nft.findByMint(publicKey: mintPublicKey) { result in
+let nft = trezoaplex.nft.findByMint(publicKey: mintPublicKey) { result in
     switch result {
     case .success(let nft):
         ...
@@ -71,10 +71,10 @@ let nft = metaplex.nft.findByMint(publicKey: mintPublicKey) { result in
 }
 ```
 
-The returned `Nft` object. This nft will not contain json data. It will only contain on-chain data. If you need access to the JSON offchain Metadata you can call. This call requires the metaplex object.
+The returned `Nft` object. This nft will not contain json data. It will only contain on-chain data. If you need access to the JSON offchain Metadata you can call. This call requires the trezoaplex object.
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -99,7 +99,7 @@ You can [read more about the `NFT` model below](#the-nft-model).
 The `findAllByMintList` method accepts an array of mint addresses and returns an array of `Nft`s. However, `nil` values will be returned for each provided mint address that is not associated with an NFT.
 
 ```swift
-let nft = metaplex.nft.findAllByMintList(mintKeys: [mintPublicKey, mintPublicKey]) { result in
+let nft = trezoaplex.nft.findAllByMintList(mintKeys: [mintPublicKey, mintPublicKey]) { result in
     switch result {
     case .success(let nfts):
         // You can use nftList.compactMap{ $0 } to remove nils
@@ -115,7 +115,7 @@ NFTs retrieved via `findAllByMintList` will not have their JSON metadata loaded 
 Thus, if you want to load the JSON metadata of an NFT, you may do this like so.
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -132,7 +132,7 @@ We'll talk more about these tasks when documenting [the `NFT` model](#the-nft-mo
 The `findAllByOwner` method accepts a public key and returns all `Nft`s owned by that owner public key.
 
 ```swift
-metaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
+trezoaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
     switch result {
     case .success(let nftList):
         ...
@@ -142,7 +142,7 @@ metaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
 }
 ```
 
-Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Satple App](https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple).
+Similarly to `findAllByMintList`, the returned `Nft`s will not have their JSON metadata. This method is used on the [Satple App](https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple).
 
 ### createNft
 
@@ -151,7 +151,7 @@ The `createNft` method accepts an input and returns the `Nft` minted from the in
 You may mint the `Nft` with a new or existing `Account`. If you are generating a new account for the mint you use `AccountState.new(mintAccount)` or you can use an existing account `AccountState.existing(existingMintAccount)`. This tells the program whether or not to create and initialize a mint account or not.
 
 ```swift
-metaplex.nft.createNft(input: createNftInput) { result in
+trezoaplex.nft.createNft(input: createNftInput) { result in
     switch result {
     case .success(let nft):
     case .failure:
@@ -191,7 +191,7 @@ As you can see, some of the properties are loaded on demand. This is because the
 In order to load these properties, you may run the `metadata` properties of the `Nft` object.
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -237,7 +237,7 @@ The `findByAddress` method accepts an `address` public key and returns an `Aucti
 ```swift
 let address = PublicKey(string: "5xN42RZCk7wA4GjQU2VVDhda8LBL8fAnrKZK921sybLF")!
 
-metaplex.auctionHouse.findByAddress(address) { result in
+trezoaplex.auctionHouse.findByAddress(address) { result in
     switch result {
     case .success(let auctionHouse):
         ...
@@ -255,7 +255,7 @@ The `findByCreatorAndMint` method accepts a `creator` public key and `treasurymi
 let creator = PublicKey(string: "95emj1a33Ei7B6ciu7gbPm7zRMRpFGs86g5nK5NiSdEK")!    
 let treasuryMint = PublicKey(string: "So11111111111111111111111111111111111111112")!
 
-metaplex.auctionHouse.findByCreatorAndMint(creator, and: treasuryMint) { result in
+trezoaplex.auctionHouse.findByCreatorAndMint(creator, and: treasuryMint) { result in
     switch result {
     case .success(let auctionHouse):
         ...
@@ -270,7 +270,7 @@ The returned `Auctionhouse` object will contain details about the Auction House 
 
 ### Auctionhouse
 
-The `Auctionhouse` object is a read-only data representation of the on chain Auction House and contains all the information you need at a top level. This model is generated by `solita-swift` and is found in the `metaplex-swift-program-library`.
+The `Auctionhouse` object is a read-only data representation of the on chain Auction House and contains all the information you need at a top level. This model is generated by `solita-swift` and is found in the `trezoaplex-swift-program-library`.
 
 ```swift
 public let auctionHouseDiscriminator: [UInt8] /* Auctionhouse.auctionHouseDiscriminator */
@@ -720,7 +720,7 @@ The `findByAddress` method accepts an `address` public key and returns a `CandyM
 ```swift
 let address = PublicKey(string: "5xN42RZCk7wA4GjQU2VVDhda8LBL8fAnrKZK921sybLF")!
 
-metaplex.candyMachine.findByAddress(address) { result in
+trezoaplex.candyMachine.findByAddress(address) { result in
     switch result {
     case .success(let candyMachine):
         ...
@@ -768,7 +768,7 @@ public struct CandyMachine {
 ```
 
 ## Identity
-The current identity of a `Trezoaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
+The current identity of a `Trezoaplex` instance can be accessed via `trezoaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
 
 This method returns an identity object with the following interface. All the methods required a trezoa api instance
 
@@ -801,7 +801,7 @@ The `KeypairIdentityDriver` driver accepts a `PublicKey` object as a parameter. 
 
 ## Storage
 
-You may access the current storage driver using `metaplex.storage()` which will give you access to the following interface.
+You may access the current storage driver using `trezoaplex.storage()` which will give you access to the following interface.
 
 ```swift
 public protocol StorageDriver {
