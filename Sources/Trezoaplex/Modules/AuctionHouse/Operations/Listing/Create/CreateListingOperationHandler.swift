@@ -12,13 +12,13 @@ import Trezoa
 typealias CreateListingOperation = OperationResult<CreateListingInput, OperationError>
 
 class CreateListingOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CreateListingInput
     typealias O = Listing
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CreateListingOperation) -> OperationResult<Listing, OperationError> {
@@ -37,7 +37,7 @@ class CreateListingOperationHandler: OperationHandler {
     private func createParametersFromInput(
         _ input: CreateListingInput
     ) -> Result<CreateListingBuilderParameters, OperationError> {
-        let defaultIdentity = metaplex.identity()
+        let defaultIdentity = trezoaplex.identity()
         let seller = input.seller ?? defaultIdentity
 
         guard let metadata = try? MetadataAccount.pda(mintKey: input.mintAccount).get()
@@ -97,7 +97,7 @@ class CreateListingOperationHandler: OperationHandler {
     ) -> OperationResult<Listing, OperationError> {
         let createListingBuilder = TransactionBuilder.createListingBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            createListingBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            createListingBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -108,7 +108,7 @@ class CreateListingOperationHandler: OperationHandler {
         }.flatMap { _ in
             OperationResult<Listing, OperationError>.init { callback in
                 if let receipt = parameters.receipt {
-                    self.metaplex.auctionHouse.findListingByReceipt(
+                    self.trezoaplex.auctionHouse.findListingByReceipt(
                         receipt.publicKey,
                         auctionHouse: auctionHouse
                     ) { callback($0) }
@@ -126,7 +126,7 @@ class CreateListingOperationHandler: OperationHandler {
                         createdAt: Int64(Date().timeIntervalSinceNow),
                         canceledAt: nil
                     )
-                    self.metaplex.auctionHouse.loadListing(listing) { callback($0) }
+                    self.trezoaplex.auctionHouse.loadListing(listing) { callback($0) }
                 }
             }
         }

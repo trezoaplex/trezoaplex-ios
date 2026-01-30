@@ -13,19 +13,19 @@ import Trezoa
 typealias FindCandyMachineV3ByAddressOperation = OperationResult<PublicKey, OperationError>
 
 class FindCandyMachineV3ByAddressOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = PublicKey
     typealias O = CandyMachineV3
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindCandyMachineV3ByAddressOperation) -> OperationResult<CandyMachineV3, OperationError> {
         operation.flatMap { address in
             OperationResult<CandyMachineV3, Error>.init { callback in
-                Candymachine.fromAccountAddress(connection: self.metaplex.connection.api, address: address) { result in
+                Candymachine.fromAccountAddress(connection: self.trezoaplex.connection.api, address: address) { result in
                     switch result {
                     case .success(let candyMachine):
                         callback(

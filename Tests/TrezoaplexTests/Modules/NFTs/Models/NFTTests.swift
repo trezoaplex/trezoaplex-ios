@@ -11,20 +11,20 @@ import Trezoa
 @testable import Trezoaplex
 
 final class NFTTests: XCTestCase {
-    var metaplex: Trezoaplex!
+    var trezoaplex: Trezoaplex!
     
     override func setUpWithError() throws {
         let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
         let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
+        trezoaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
     func testsNFTonChain() {
         var nft: NFT? = nil
         let lock = RunLoopSimpleLock()
         lock.dispatch { [weak self] in
-            let operation = FindNftByMintOnChainOperationHandler(metaplex: self!.metaplex)
+            let operation = FindNftByMintOnChainOperationHandler(trezoaplex: self!.trezoaplex)
             operation.handle(operation: FindNftByMintOperation.pure(.success(PublicKey(string: "7EF4MKcYQ1paCYuUj5dkXNPCfXCGSphf5DeDHWEhqF4t")!))).run {
                 nft = try! $0.get()
                 lock.stop()
@@ -43,7 +43,7 @@ final class NFTTests: XCTestCase {
         var nft: NFT? = nil
         let lock = RunLoopSimpleLock()
         lock.dispatch { [weak self] in
-            let operation = FindNftByMintOnChainOperationHandler(metaplex: self!.metaplex)
+            let operation = FindNftByMintOnChainOperationHandler(trezoaplex: self!.trezoaplex)
             operation.handle(operation: FindNftByMintOperation.pure(.success(PublicKey(string: "GU6wXYYyCiXA2KMBd1e1eXttpK1mzjRPjK6rA2QD1fN2")!))).run {
                 nft = try! $0.get()
                 lock.stop()
@@ -64,10 +64,10 @@ final class NFTTests: XCTestCase {
         var metadata: JsonMetadata? = nil
         let lock = RunLoopSimpleLock()
         lock.dispatch { [weak self] in
-            let operation = FindNftByMintOnChainOperationHandler(metaplex: self!.metaplex)
+            let operation = FindNftByMintOnChainOperationHandler(trezoaplex: self!.trezoaplex)
             operation.handle(operation: FindNftByMintOperation.pure(.success(PublicKey(string: "HG2gLyDxmYGUfNWnvf81bJQj38twnF2aQivpkxficJbn")!))).run {
                 let nft = try! $0.get()
-                nft.metadata(metaplex: self!.metaplex, onComplete: { result in
+                nft.metadata(trezoaplex: self!.trezoaplex, onComplete: { result in
                     metadata = try! result.get()
                     lock.stop()
                 })

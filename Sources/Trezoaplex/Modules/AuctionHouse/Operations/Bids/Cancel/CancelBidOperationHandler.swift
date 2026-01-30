@@ -12,13 +12,13 @@ import Trezoa
 typealias CancelBidOperation = OperationResult<CancelBidInput, OperationError>
 
 class CancelBidOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CancelBidInput
     typealias O = SignatureStatus
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CancelBidOperation) -> OperationResult<SignatureStatus, OperationError> {
@@ -62,7 +62,7 @@ class CancelBidOperationHandler: OperationHandler {
     ) -> OperationResult<SignatureStatus, OperationError> {
         let cancelBidBuilder = TransactionBuilder.cancelBidBuilder(parameters: parameters)
         return OperationResult<SignatureStatus, OperationError>.init { callback in
-            cancelBidBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            cancelBidBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))

@@ -61,6 +61,6 @@ protocol OperationHandler {
     associatedtype I
     associatedtype O
 
-    var metaplex: Trezoaplex { get }
+    var trezoaplex: Trezoaplex { get }
     func handle(operation: OperationResult<I, OperationError>) -> OperationResult<O, OperationError>
 }

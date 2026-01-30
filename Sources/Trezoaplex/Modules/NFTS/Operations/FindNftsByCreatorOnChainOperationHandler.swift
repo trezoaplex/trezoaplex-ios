@@ -16,21 +16,21 @@ struct FindNftsByCreatorInput {
 typealias FindNftsByCreatorOperation = OperationResult<FindNftsByCreatorInput, OperationError>
 
 class FindNftsByCreatorOnChainOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
     var metadataV1GpaBuilder: MetadataV1GpaBuilder?
 
     typealias I = FindNftsByCreatorInput
     typealias O = [NFT?]
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindNftsByCreatorOperation) -> OperationResult<[NFT?], OperationError> {
         let publicKeys: OperationResult<[PublicKey], OperationError> = operation.flatMap { [weak self] input in
             let position = input.position ?? 1
             let creator = input.creator
-            self?.metadataV1GpaBuilder = TokenMetadataProgram.metadataV1Accounts(connection: self!.metaplex.connection)
+            self?.metadataV1GpaBuilder = TokenMetadataProgram.metadataV1Accounts(connection: self!.trezoaplex.connection)
                 .selectMint()
                 .whereCreator(nth: position, creator: creator)
 
@@ -39,7 +39,7 @@ class FindNftsByCreatorOnChainOperationHandler: OperationHandler {
         }
 
         return publicKeys.flatMap { publicKeys in
-            let operation = FindNftsByMintListOnChainOperationHandler(metaplex: self.metaplex)
+            let operation = FindNftsByMintListOnChainOperationHandler(trezoaplex: self.trezoaplex)
             return operation.handle(operation: FindNftsByMintListOperation.pure(.success(
                 publicKeys
             )))

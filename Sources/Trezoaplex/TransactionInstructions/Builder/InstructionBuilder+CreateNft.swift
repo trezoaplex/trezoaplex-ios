@@ -13,7 +13,7 @@ extension InstructionBuilder {
         input: CreateNftInput,
         onComplete: @escaping (Result<[TransactionInstruction], Error>) -> Void
     ) {
-        metaplex.connection.getCreatingTokenAccountFee { result in
+        trezoaplex.connection.getCreatingTokenAccountFee { result in
             switch result {
             case .success(let lamports):
                 let transactions = buildCreateNftInstructions(for: input, with: lamports)
@@ -32,7 +32,7 @@ extension InstructionBuilder {
         switch input.mintAccountState {
         case .new:
             let createInstruction = SystemProgram.createAccountInstruction(
-                from: metaplex.identity().publicKey,
+                from: trezoaplex.identity().publicKey,
                 toNewPubkey: mint,
                 lamports: lamports,
                 space: MINT_SIZE
@@ -43,8 +43,8 @@ extension InstructionBuilder {
                 tokenProgramId: PublicKey.tokenProgramId,
                 mint: mint,
                 decimals: 0,
-                authority: metaplex.identity().publicKey,
-                freezeAuthority: metaplex.identity().publicKey
+                authority: trezoaplex.identity().publicKey,
+                freezeAuthority: trezoaplex.identity().publicKey
             )
             instructions.append(initMintInstruction)
 
@@ -53,14 +53,14 @@ extension InstructionBuilder {
         }
 
         if case let .success(associatedAccount) = PublicKey.associatedTokenAddress(
-            walletAddress: metaplex.identity().publicKey,
+            walletAddress: trezoaplex.identity().publicKey,
             tokenMintAddress: mint
         ) {
             let associatedInstruction = AssociatedTokenProgram.createAssociatedTokenAccountInstruction(
                 mint: mint,
                 associatedAccount: associatedAccount,
-                owner: metaplex.identity().publicKey,
-                payer: metaplex.identity().publicKey
+                owner: trezoaplex.identity().publicKey,
+                payer: trezoaplex.identity().publicKey
             )
             instructions.append(associatedInstruction)
 
@@ -68,7 +68,7 @@ extension InstructionBuilder {
                 tokenProgramId: TokenProgram.publicKey,
                 mint: mint,
                 destination: associatedAccount,
-                authority: metaplex.identity().publicKey,
+                authority: trezoaplex.identity().publicKey,
                 amount: 1
             )
             instructions.append(toMintInstruction)
@@ -90,9 +90,9 @@ extension InstructionBuilder {
             accounts: .init(
                 metadata: metadata,
                 mint: mint,
-                mintAuthority: metaplex.identity().publicKey,
-                payer: metaplex.identity().publicKey,
-                updateAuthority: metaplex.identity().publicKey,
+                mintAuthority: trezoaplex.identity().publicKey,
+                payer: trezoaplex.identity().publicKey,
+                updateAuthority: trezoaplex.identity().publicKey,
                 systemProgram: nil,
                 rent: nil
             ),
@@ -111,9 +111,9 @@ extension InstructionBuilder {
             accounts: .init(
                 edition: edition,
                 mint: mint,
-                updateAuthority: metaplex.identity().publicKey,
-                mintAuthority: metaplex.identity().publicKey,
-                payer: metaplex.identity().publicKey,
+                updateAuthority: trezoaplex.identity().publicKey,
+                mintAuthority: trezoaplex.identity().publicKey,
+                payer: trezoaplex.identity().publicKey,
                 metadata: metadata,
                 tokenProgram: nil,
                 systemProgram: nil,

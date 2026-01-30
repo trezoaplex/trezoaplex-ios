@@ -12,12 +12,12 @@ import Trezoa
 @testable import Trezoaplex
 
 struct ListingDataProvider {
-    static func createListing(_ metaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, mintAccount: PublicKey) -> Listing? {
+    static func createListing(_ trezoaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, mintAccount: PublicKey) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CreateListingOperationHandler(metaplex: metaplex)
+            let operation = CreateListingOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: CreateListingOperation.pure(.success(
                 CreateListingInput(auctionHouse: auctionHouse, mintAccount: mintAccount, price: 650)
             ))).run {
@@ -30,12 +30,12 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func findListingByReceipt(_ metaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Listing? {
+    static func findListingByReceipt(_ trezoaplex: Trezoaplex, address: PublicKey, auctionHouse: AuctionhouseArgs) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = FindListingByReceiptOperationHandler(metaplex: metaplex)
+            let operation = FindListingByReceiptOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: FindListingByReceiptOperation.pure(.success(
                 FindListingByReceiptInput(address: address, auctionHouse: auctionHouse)
             ))).run {
@@ -48,12 +48,12 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func loadListing(_ metaplex: Trezoaplex, listing: LazyListing) -> Listing? {
+    static func loadListing(_ trezoaplex: Trezoaplex, listing: LazyListing) -> Listing? {
         var result: Result<Listing, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = LoadListingOperationHandler(metaplex: metaplex)
+            let operation = LoadListingOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: LoadListingOperation.pure(.success(listing))).run {
                 result = $0
                 lock.stop()
@@ -64,12 +64,12 @@ struct ListingDataProvider {
         return try? result?.get()
     }
 
-    static func cancelListing(_ metaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, listing: Listing) -> SignatureStatus? {
+    static func cancelListing(_ trezoaplex: Trezoaplex, auctionHouse: AuctionhouseArgs, listing: Listing) -> SignatureStatus? {
         var result: Result<SignatureStatus, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CancelListingOperationHandler(metaplex: metaplex)
+            let operation = CancelListingOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: CancelListingOperation.pure(.success(
                 CancelListingInput(auctionHouse: auctionHouse, listing: listing)
             ))).run {

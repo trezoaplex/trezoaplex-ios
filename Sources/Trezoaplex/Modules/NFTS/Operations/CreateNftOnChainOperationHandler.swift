@@ -40,20 +40,20 @@ public struct CreateNftInput {
 typealias CreateNftOperation = OperationResult<CreateNftInput, OperationError>
 
 class CreateNftOnChainOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CreateNftInput
     typealias O = NFT
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CreateNftOperation) -> OperationResult<NFT, OperationError> {
         let delay: TimeInterval = 5
         let attempts = 5
 
-        let builder = InstructionBuilder(metaplex: metaplex)
+        let builder = InstructionBuilder(trezoaplex: trezoaplex)
         return operation.flatMap { input in
             OperationResult<[TransactionInstruction], Error>.init { callback in
                 builder.createNftInstructions(input: input) {
@@ -63,7 +63,7 @@ class CreateNftOnChainOperationHandler: OperationHandler {
                 OperationError.buildInstructionsError($0)
             }.flatMap { instructions in
                 OperationResult<String, Error>.init { callback in
-                    self.metaplex.connection.serializeTransaction(
+                    self.trezoaplex.connection.serializeTransaction(
                         instructions: instructions,
                         recentBlockhash: nil,
                         signers: [input.account, input.mintAccountState.account]
@@ -73,7 +73,7 @@ class CreateNftOnChainOperationHandler: OperationHandler {
             }.flatMap { serializedTransaction in
                 let operation = {
                     OperationResult<TransactionID, IdentityDriverError>.init { onComplete in
-                        self.metaplex.sendTransaction(serializedTransaction: serializedTransaction, onComplete: onComplete)
+                        self.trezoaplex.sendTransaction(serializedTransaction: serializedTransaction, onComplete: onComplete)
                     }.mapError { Retry.retry($0) }
                 }
                 let retry = OperationResult<TransactionID, IdentityDriverError>.retry(
@@ -88,7 +88,7 @@ class CreateNftOnChainOperationHandler: OperationHandler {
                         // We are sleeping here in order to wait for the transaction to finalize on the chain.
                         #warning("This needs to be refactored into something more elegant.")
                         sleep(3)
-                        self.metaplex.confirmTransaction(
+                        self.trezoaplex.confirmTransaction(
                             signature: signature,
                             configs: nil
                         ) { result in
@@ -115,7 +115,7 @@ class CreateNftOnChainOperationHandler: OperationHandler {
                     .mapError { OperationError.confirmTransactionError($0) }
                 return retry
             }.flatMap { (_: SignatureStatus) -> OperationResult<NFT, OperationError> in
-                let findNft = FindNftByMintOnChainOperationHandler(metaplex: self.metaplex)
+                let findNft = FindNftByMintOnChainOperationHandler(trezoaplex: self.trezoaplex)
                 return findNft.handle(operation: FindNftByMintOperation.pure(.success(input.mintAccountState.account.publicKey)))
             }
         }

@@ -10,10 +10,10 @@ import Foundation
 import Trezoa
 
 public class CandyMachineClient {
-    let metaplex: Trezoaplex
+    let trezoaplex: Trezoaplex
 
-    public init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    public init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     // MARK: - Candy Machine
@@ -40,7 +40,7 @@ public class CandyMachineClient {
         creatorState: CreatorState? = nil,
         onComplete: @escaping (Result<CandyMachine, OperationError>) -> Void
     ) {
-        let operation = CreateCandyMachineOperationHandler(metaplex: metaplex)
+        let operation = CreateCandyMachineOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CreateCandyMachineOperation.pure(.success(
             CreateCandyMachineInput(
                 candyMachine: candyMachine,
@@ -48,7 +48,7 @@ public class CandyMachineClient {
                     price: price,
                     sellerFeeBasisPoints: sellerFeeBasisPoints,
                     itemsAvailable: itemsAvailable,
-                    creatorState: creatorState ?? .creator(metaplex.identity().publicKey)
+                    creatorState: creatorState ?? .creator(trezoaplex.identity().publicKey)
                 )
             )
         ))).run { onComplete($0) }
@@ -64,7 +64,7 @@ public class CandyMachineClient {
         whitelistToken: PublicKey? = nil,
         onComplete: @escaping (Result<NFT, OperationError>) -> Void
     ) {
-        let operation = MintCandyMachineOperationHandler(metaplex: metaplex)
+        let operation = MintCandyMachineOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: MintCandyMachineOperation.pure(.success(
             MintCandyMachineInput(
                 candyMachine: candyMachine,
@@ -82,7 +82,7 @@ public class CandyMachineClient {
         _ address: PublicKey,
         onComplete: @escaping (Result<CandyMachine, OperationError>) -> Void
     ) {
-        let operation = FindCandyMachineByAddressOperationHandler(metaplex: metaplex)
+        let operation = FindCandyMachineByAddressOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindCandyMachineByAddressOperation.pure(.success(address))).run { onComplete($0) }
     }
 }

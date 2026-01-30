@@ -12,20 +12,20 @@ import Trezoa
 typealias FindBidByTradeStateOperation = OperationResult<FindBidByTradeStateInput, OperationError>
 
 class FindBidByTradeStateOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = FindBidByTradeStateInput
     typealias O = Bid
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindBidByTradeStateOperation) -> OperationResult<Bid, OperationError> {
         operation.flatMap { input in
             OperationResult.pure(Bidreceipt.pda(tradeStateAddress: input.address)).flatMap { receiptAddress in
                 OperationResult<Bid, Error>.init { callback in
-                    self.metaplex.auctionHouse.findBidByReceipt(
+                    self.trezoaplex.auctionHouse.findBidByReceipt(
                         receiptAddress.publicKey,
                         auctionHouse: input.auctionHouse
                     ) { result in

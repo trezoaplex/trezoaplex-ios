@@ -60,18 +60,18 @@ class TransactionBuilder {
 
     // MARK: - Send and Confirm
 
-    func sendAndConfirm(metaplex: Trezoaplex, onComplete: @escaping (Result<SignatureStatus, Error>) -> Void) {
-        metaplex.connection.serializeTransaction(
+    func sendAndConfirm(trezoaplex: Trezoaplex, onComplete: @escaping (Result<SignatureStatus, Error>) -> Void) {
+        trezoaplex.connection.serializeTransaction(
             instructions: getInstructions(),
             recentBlockhash: nil,
-            signers: getSigners().isEmpty ? [metaplex.identity()] : getSigners()
+            signers: getSigners().isEmpty ? [trezoaplex.identity()] : getSigners()
         ) { result in
             switch result {
             case .success(let serializedTransaction):
-                self.sendTransaction(metaplex: metaplex, serializedTransaction: serializedTransaction) { result in
+                self.sendTransaction(trezoaplex: trezoaplex, serializedTransaction: serializedTransaction) { result in
                     switch result {
                     case .success(let signature):
-                        self.confirmTransaction(metaplex: metaplex, signature: signature, onComplete: onComplete)
+                        self.confirmTransaction(trezoaplex: trezoaplex, signature: signature, onComplete: onComplete)
                     case .failure(let error):
                         onComplete(.failure(OperationError.sendTransactionError(error)))
                     }
@@ -96,13 +96,13 @@ class TransactionBuilder {
     }
 
     private func sendTransaction(
-        metaplex: Trezoaplex,
+        trezoaplex: Trezoaplex,
         serializedTransaction: String,
         onComplete: @escaping (Result<TransactionID, IdentityDriverError>) -> Void
     ) {
         let operation = {
             OperationResult<TransactionID, IdentityDriverError>.init { onComplete in
-                metaplex.sendTransaction(serializedTransaction: serializedTransaction, onComplete: onComplete)
+                trezoaplex.sendTransaction(serializedTransaction: serializedTransaction, onComplete: onComplete)
             }.mapError { Retry.retry($0) }
         }
         let retry = OperationResult<TransactionID, IdentityDriverError>.retry(
@@ -114,13 +114,13 @@ class TransactionBuilder {
     }
 
     private func confirmTransaction(
-        metaplex: Trezoaplex,
+        trezoaplex: Trezoaplex,
         signature: String,
         onComplete: @escaping (Result<SignatureStatus, Error>) -> Void
     ) {
         let operation = {
             OperationResult<SignatureStatus?, Error>.init { onComplete in
-                metaplex.confirmTransaction(signature: signature, configs: nil, onComplete: onComplete)
+                trezoaplex.confirmTransaction(signature: signature, configs: nil, onComplete: onComplete)
             }.flatMap { (status: SignatureStatus?) -> OperationResult<SignatureStatus, Error> in
                 guard let status, status.confirmationStatus == .finalized else {
                     return OperationResult.failure(OperationError.nilSignatureStatus)

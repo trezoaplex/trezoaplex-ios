@@ -11,13 +11,13 @@ import Trezoa
 typealias FindNftByMintOperation = OperationResult<PublicKey, OperationError>
 
 class FindNftByMintOnChainOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = PublicKey
     typealias O = NFT
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindNftByMintOperation) -> OperationResult<NFT, OperationError> {
@@ -29,7 +29,7 @@ class FindNftByMintOnChainOperationHandler: OperationHandler {
             let metaDataResult = OperationResult.pure(MetadataAccount.pda(mintKey: mintKey))
                 .flatMap { (publicKey) in
                     OperationResult<BufferInfo<MetadataAccount>, Error>.init { cb in
-                        self.metaplex.getAccountInfo(account: publicKey, decodedTo: MetadataAccount.self) {
+                        self.trezoaplex.getAccountInfo(account: publicKey, decodedTo: MetadataAccount.self) {
                             cb($0)
                         }
                     }
@@ -39,7 +39,7 @@ class FindNftByMintOnChainOperationHandler: OperationHandler {
             let masterEditionResult = OperationResult.pure(MasterEditionAccount.pda(mintKey: mintKey))
                 .flatMap { (publicKey) in
                     OperationResult<BufferInfo<MasterEditionAccount>, Error>.init { cb in
-                        self.metaplex.getAccountInfo(account: publicKey, decodedTo: MasterEditionAccount.self) {
+                        self.trezoaplex.getAccountInfo(account: publicKey, decodedTo: MasterEditionAccount.self) {
                             cb($0)
                         }
                     }

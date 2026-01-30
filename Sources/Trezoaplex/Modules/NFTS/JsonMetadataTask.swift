@@ -9,7 +9,7 @@ import Foundation
 
 
 struct JsonMetadataTask {
-    let metaplex: Trezoaplex
+    let trezoaplex: Trezoaplex
     let nft: NFT
 
     func use(onComplete: @escaping (Result<JsonMetadata, StorageDriverError>) -> Void) {
@@ -17,7 +17,7 @@ struct JsonMetadataTask {
             onComplete(.failure(.invalidURL))
             return
         }
-        metaplex.storage().download(url: url) { result in
+        trezoaplex.storage().download(url: url) { result in
             switch result {
             case .success(let response):
                 do {

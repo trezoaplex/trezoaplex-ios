@@ -12,13 +12,13 @@ import Trezoa
 typealias CreateBidOperation = OperationResult<CreateBidInput, OperationError>
 
 class CreateBidOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CreateBidInput
     typealias O = Bid
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CreateBidOperation) -> OperationResult<Bid, OperationError> {
@@ -37,7 +37,7 @@ class CreateBidOperationHandler: OperationHandler {
     private func createParametersFromInput(
         _ input: CreateBidInput
     ) -> Result<CreateBidBuilderParameters, OperationError> {
-        let defaultIdentity = metaplex.identity()
+        let defaultIdentity = trezoaplex.identity()
         let buyer = input.buyer ?? defaultIdentity
 
         guard let auctionHouseAddress = input.auctionHouse.address else {
@@ -100,7 +100,7 @@ class CreateBidOperationHandler: OperationHandler {
     ) -> OperationResult<Bid, OperationError> {
         let createBidBuilder = TransactionBuilder.createBidBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            createBidBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            createBidBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -111,7 +111,7 @@ class CreateBidOperationHandler: OperationHandler {
         }.flatMap { _ in
             OperationResult<Bid, OperationError>.init { callback in
                 if let receipt = parameters.receipt {
-                    self.metaplex.auctionHouse.findBidByReceipt(
+                    self.trezoaplex.auctionHouse.findBidByReceipt(
                         receipt.publicKey,
                         auctionHouse: auctionHouse
                     ) { callback($0) }
@@ -130,7 +130,7 @@ class CreateBidOperationHandler: OperationHandler {
                         createdAt: Int64(Date().timeIntervalSinceNow),
                         canceledAt: nil
                     )
-                    self.metaplex.auctionHouse.loadBid(bid) { callback($0) }
+                    self.trezoaplex.auctionHouse.loadBid(bid) { callback($0) }
                 }
             }
         }

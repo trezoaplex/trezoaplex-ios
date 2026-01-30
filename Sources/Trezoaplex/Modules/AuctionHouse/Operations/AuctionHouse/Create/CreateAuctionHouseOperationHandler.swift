@@ -12,13 +12,13 @@ import Trezoa
 typealias CreateAuctionHouseOperation = OperationResult<CreateAuctionHouseInput, OperationError>
 
 class CreateAuctionHouseOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CreateAuctionHouseInput
     typealias O = Auctionhouse
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CreateAuctionHouseOperation) -> OperationResult<Auctionhouse, OperationError> {
@@ -37,7 +37,7 @@ class CreateAuctionHouseOperationHandler: OperationHandler {
     private func createParametersFromInput(
         _ input: CreateAuctionHouseInput
     ) -> Result<CreateAuctionHouseBuilderParameters, OperationError> {
-        let defaultIdentity = metaplex.identity()
+        let defaultIdentity = trezoaplex.identity()
 
         let authority = input.authority ?? defaultIdentity
         let treasuryWithdrawalDestination: PublicKey? = {
@@ -87,7 +87,7 @@ class CreateAuctionHouseOperationHandler: OperationHandler {
     ) -> OperationResult<Auctionhouse, OperationError> {
         let createAuctionHouseBuilder = TransactionBuilder.createAuctionHouseBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            createAuctionHouseBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            createAuctionHouseBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -97,7 +97,7 @@ class CreateAuctionHouseOperationHandler: OperationHandler {
             }
         }.flatMap { _ in
             OperationResult<Auctionhouse, OperationError>.init { callback in
-                self.metaplex.auctionHouse.findByAddress(parameters.auctionHouse) { callback($0) }
+                self.trezoaplex.auctionHouse.findByAddress(parameters.auctionHouse) { callback($0) }
             }
         }
         return operation

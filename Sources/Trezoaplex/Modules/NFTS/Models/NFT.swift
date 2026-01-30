@@ -44,8 +44,8 @@ public class NFT {
         self.collection = metadataAccount.collection
     }
     
-    public func metadata(metaplex: Trezoaplex, onComplete: @escaping (Result<JsonMetadata, Error>) -> Void) {
-        JsonMetadataTask(metaplex: metaplex, nft: self).use { result in
+    public func metadata(trezoaplex: Trezoaplex, onComplete: @escaping (Result<JsonMetadata, Error>) -> Void) {
+        JsonMetadataTask(trezoaplex: trezoaplex, nft: self).use { result in
             switch result {
             case .success(let metadata):
                 onComplete(.success(metadata))

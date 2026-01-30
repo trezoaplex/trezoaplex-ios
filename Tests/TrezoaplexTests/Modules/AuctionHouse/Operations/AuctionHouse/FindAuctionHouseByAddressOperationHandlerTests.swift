@@ -4,7 +4,7 @@
 //
 //  Created by Michael J. Huber Jr. on 9/20/22.
 //
-/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:metaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
+/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:trezoaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
 ///
 /// ```
 /// yarn install
@@ -19,13 +19,13 @@
 //@testable import Trezoaplex
 //
 //final class FindAuctionHouseByAddressOperationHandlerTests: XCTestCase {
-//    var metaplex: Trezoaplex!
+//    var trezoaplex: Trezoaplex!
 //
 //    override func setUpWithError() throws {
 //        let trezoaConnection = TrezoaConnectionDriver(endpoint: .devnetTrezoa)
 //        let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
 //        let storageDriver = MemoryStorageDriver()
-//        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
+//        trezoaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
 //    }
 //
 //    func testFindAuctionHouseByAddressOperation() {
@@ -33,7 +33,7 @@
 //
 //        let lock = RunLoopSimpleLock()
 //        lock.dispatch { [weak self] in
-//            let operation = FindAuctionHouseByAddressOperationHandler(metaplex: self!.metaplex)
+//            let operation = FindAuctionHouseByAddressOperationHandler(trezoaplex: self!.trezoaplex)
 //            operation.handle(operation: FindAuctionHouseByAddressOperation.pure(.success(AuctionHouseTestDataProvider.address))).run {
 //                result = $0
 //                lock.stop()

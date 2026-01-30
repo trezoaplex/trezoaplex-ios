@@ -18,7 +18,7 @@ class ViewController: UIViewController {
     
     private var nftList:[NFT] = []
         
-    lazy var metaplex: Trezoaplex = {
+    lazy var trezoaplex: Trezoaplex = {
         let trezoa = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
         return Trezoaplex(connection: trezoa, identityDriver: GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC), storageDriver: URLSharedStorageDriver(urlSession: URLSession.shared))
     }()
@@ -32,7 +32,7 @@ class ViewController: UIViewController {
          * This is an example and it try to over simplifiend the arquitecture.
          */
         publicKeyLabel.text = ownerPublicKey.base58EncodedString
-        metaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
+        trezoaplex.nft.findAllByOwner(publicKey: ownerPublicKey) { [weak self] result in
             self?.loadingIndicator.stopAnimating()
             switch result {
             case .success(let nftList):
@@ -59,7 +59,7 @@ extension ViewController: UICollectionViewDelegate, UICollectionViewDataSource, 
         collectionCell.nameLabel.text = nft.name
         collectionCell.mintLabel.text = nft.mint.base58EncodedString
         collectionCell.thumbnailImageView.image = nil
-        nft.metadata(metaplex: self.metaplex) { result in
+        nft.metadata(trezoaplex: self.trezoaplex) { result in
             switch result {
             case .success(let metadata):
                 collectionCell.setMetadata(metadata)

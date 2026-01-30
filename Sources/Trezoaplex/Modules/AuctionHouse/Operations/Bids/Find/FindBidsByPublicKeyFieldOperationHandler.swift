@@ -12,13 +12,13 @@ import Trezoa
 typealias FindBidsByPublicKeyFieldOperation = OperationResult<FindBidsByPublicKeyFieldInput, OperationError>
 
 class FindBidsByPublicKeyFieldOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = FindBidsByPublicKeyFieldInput
     typealias O = [Bidreceipt]
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindBidsByPublicKeyFieldOperation) -> OperationResult<[Bidreceipt], OperationError> {
@@ -29,7 +29,7 @@ class FindBidsByPublicKeyFieldOperationHandler: OperationHandler {
                     treasuryMint: input.auctionHouse.treasuryMint
                 )
             ).flatMap { address in
-                let accounts = AuctionHouseProgram.bidAccounts(connection: self.metaplex.connection)
+                let accounts = AuctionHouseProgram.bidAccounts(connection: self.trezoaplex.connection)
                 var query = accounts.whereAuctionHouse(address: address.publicKey)
                 switch input.type {
                 case .buyer(let address):

@@ -12,12 +12,12 @@ import Trezoa
 @testable import Trezoaplex
 
 struct CandyMachineDataProvider {
-    static func create(_ metaplex: Trezoaplex) -> CandyMachine? {
+    static func create(_ trezoaplex: Trezoaplex) -> CandyMachine? {
         var result: Result<CandyMachine, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CreateCandyMachineOperationHandler(metaplex: metaplex)
+            let operation = CreateCandyMachineOperationHandler(trezoaplex: trezoaplex)
             operation.handle(
                 operation: CreateCandyMachineOperation.pure(.success(
                     CreateCandyMachineInput(
@@ -25,7 +25,7 @@ struct CandyMachineDataProvider {
                             price: 100,
                             sellerFeeBasisPoints: 500,
                             itemsAvailable: 100,
-                            creatorState: .creator(metaplex.identity().publicKey)
+                            creatorState: .creator(trezoaplex.identity().publicKey)
                         )
                     )
                 ))
@@ -39,13 +39,13 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func createTest(_ metaplex: Trezoaplex, candyMachine: CandyMachine) -> SignatureStatus? {
+    static func createTest(_ trezoaplex: Trezoaplex, candyMachine: CandyMachine) -> SignatureStatus? {
         var result: Result<SignatureStatus, Error>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
             let input = MintCandyMachineInput(candyMachine: candyMachine)
-            let defaultIdentity = metaplex.identity()
+            let defaultIdentity = trezoaplex.identity()
 
             guard let candyMachineCreatorPda = try? Candymachine.pda(address: input.candyMachine.address).get()
             else { return }
@@ -69,7 +69,7 @@ struct CandyMachineDataProvider {
                 defaultIdentity: defaultIdentity
             )
             let tx = TransactionBuilder.createMintBuilder(parameters: parameters.createTokenWithMintParameters.createMintParameters)
-            tx.sendAndConfirm(metaplex: metaplex) {
+            tx.sendAndConfirm(trezoaplex: trezoaplex) {
                 result = $0
                 lock.stop()
             }
@@ -79,12 +79,12 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func mintCandyMachine(_ metaplex: Trezoaplex, candyMachine: CandyMachine) -> NFT? {
+    static func mintCandyMachine(_ trezoaplex: Trezoaplex, candyMachine: CandyMachine) -> NFT? {
         var result: Result<NFT, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = MintCandyMachineOperationHandler(metaplex: metaplex)
+            let operation = MintCandyMachineOperationHandler(trezoaplex: trezoaplex)
             operation.handle(
                 operation: MintCandyMachineOperation.pure(.success(MintCandyMachineInput(candyMachine: candyMachine)))
             ).run {
@@ -97,12 +97,12 @@ struct CandyMachineDataProvider {
         return try? result?.get()
     }
 
-    static func findCandyMachineByAddress(_ metaplex: Trezoaplex, address: PublicKey) -> CandyMachine? {
+    static func findCandyMachineByAddress(_ trezoaplex: Trezoaplex, address: PublicKey) -> CandyMachine? {
         var result: Result<CandyMachine, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = FindCandyMachineByAddressOperationHandler(metaplex: metaplex)
+            let operation = FindCandyMachineByAddressOperationHandler(trezoaplex: trezoaplex)
             operation.handle(
                 operation: FindCandyMachineByAddressOperation.pure(.success(address))
             ).run {

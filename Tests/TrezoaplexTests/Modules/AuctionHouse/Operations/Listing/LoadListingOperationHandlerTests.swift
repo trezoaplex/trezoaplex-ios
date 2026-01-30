@@ -4,7 +4,7 @@
 //
 //  Created by Michael J. Huber Jr. on 10/27/22.
 //
-/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:metaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
+/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:trezoaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
 ///
 /// ```
 /// yarn install
@@ -20,18 +20,18 @@
 //
 //final class LoadListingOperationHandlerTests: XCTestCase {
 //    func testLoadListingOperation() {
-//        let metaplex = TestDataProvider.createTrezoaplex()
-//        guard let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(metaplex)
+//        let trezoaplex = TestDataProvider.createTrezoaplex()
+//        guard let auctionHouse = AuctionHouseDataProvider.createAuctionHouse(trezoaplex)
 //        else { return XCTFail("Couldn't create auction house") }
 //
 //        guard let account = HotAccount(),
-//              let nft = TestDataProvider.createNft(metaplex, mintAccount: .new(account))
+//              let nft = TestDataProvider.createNft(trezoaplex, mintAccount: .new(account))
 //        else { return XCTFail("Couldn't create nft") }
 //
-//        guard let listing = ListingDataProvider.createListing(metaplex, auctionHouse: auctionHouse, mintAccount: nft.mint)?.listingReceipt
+//        guard let listing = ListingDataProvider.createListing(trezoaplex, auctionHouse: auctionHouse, mintAccount: nft.mint)?.listingReceipt
 //        else { return XCTFail("Couldn't create listing") }
 //
-//        guard let expectedListing = ListingDataProvider.loadListing(metaplex, listing: listing)?.listingReceipt
+//        guard let expectedListing = ListingDataProvider.loadListing(trezoaplex, listing: listing)?.listingReceipt
 //        else { return XCTFail("Couldn't load listing") }
 //
 //        XCTAssertEqual(listing.tradeState.publicKey, expectedListing.tradeState.publicKey)

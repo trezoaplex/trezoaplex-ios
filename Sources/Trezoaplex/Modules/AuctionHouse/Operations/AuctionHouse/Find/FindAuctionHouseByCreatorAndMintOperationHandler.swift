@@ -11,20 +11,20 @@ import Foundation
 typealias FindAuctionHouseByCreatorAndMintOperation = OperationResult<FindAuctionHouseByCreatorAndMintInput, OperationError>
 
 class FindAuctionHouseByCreatorAndMintOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = FindAuctionHouseByCreatorAndMintInput
     typealias O = Auctionhouse
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindAuctionHouseByCreatorAndMintOperation) -> OperationResult<Auctionhouse, OperationError> {
         operation.flatMap { input in
             OperationResult.pure(Auctionhouse.pda(creator: input.creator, treasuryMint: input.treasuryMint)).flatMap { address in
                 OperationResult<Auctionhouse, Error>.init { callback in
-                    self.metaplex.auctionHouse.findByAddress(address.publicKey) { result in
+                    self.trezoaplex.auctionHouse.findByAddress(address.publicKey) { result in
                         callback(result.mapError { $0 })
                     }
                 }

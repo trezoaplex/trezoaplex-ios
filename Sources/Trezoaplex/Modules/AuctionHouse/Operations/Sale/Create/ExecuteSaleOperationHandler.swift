@@ -12,13 +12,13 @@ import Trezoa
 typealias ExecuteSaleOperation = OperationResult<ExecuteSaleInput, OperationError>
 
 class ExecuteSaleOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = ExecuteSaleInput
     typealias O = Purchase
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: ExecuteSaleOperation) -> OperationResult<Purchase, OperationError> {
@@ -43,7 +43,7 @@ class ExecuteSaleOperationHandler: OperationHandler {
     private func createParametersFromInput(
         _ input: ExecuteSaleInput
     ) -> Result<ExecuteSaleBuilderParameters, OperationError> {
-        let defaultIdentity = metaplex.identity()
+        let defaultIdentity = trezoaplex.identity()
 
         guard let tokenAccount = PublicKey.findAssociatedTokenAccountPda(
           mint: input.mintAccount,
@@ -115,7 +115,7 @@ class ExecuteSaleOperationHandler: OperationHandler {
     ) -> OperationResult<Purchase, OperationError> {
         let executeSaleBuilder = TransactionBuilder.executeSaleBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            executeSaleBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            executeSaleBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -126,7 +126,7 @@ class ExecuteSaleOperationHandler: OperationHandler {
         }.flatMap { _ in
             OperationResult<Purchase, OperationError>.init { callback in
                 if let receipt = parameters.receipt {
-                    self.metaplex.auctionHouse.findPurchaseByReceipt(
+                    self.trezoaplex.auctionHouse.findPurchaseByReceipt(
                         receipt.publicKey,
                         auctionHouse: auctionHouse
                     ) { callback($0) }
@@ -142,7 +142,7 @@ class ExecuteSaleOperationHandler: OperationHandler {
                         tokenSize: parameters.tokenSize,
                         createdAt: Int64(Date().timeIntervalSinceNow)
                     )
-                    self.metaplex.auctionHouse.loadPurchase(purchase) { callback($0) }
+                    self.trezoaplex.auctionHouse.loadPurchase(purchase) { callback($0) }
                 }
             }
         }

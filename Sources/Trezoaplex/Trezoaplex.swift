@@ -5,10 +5,10 @@ public class Trezoaplex {
     private var identityDriver: IdentityDriver
     private var storageDriver: StorageDriver
 
-    public lazy var nft: NftClient = NftClient(metaplex: self)
-    public lazy var auctionHouse: AuctionHouseClient = AuctionHouseClient(metaplex: self)
-    public lazy var candyMachine: CandyMachineClient = CandyMachineClient(metaplex: self)
-    public lazy var candyMachineV3: CandyMachineV3Client = CandyMachineV3Client(metaplex: self)
+    public lazy var nft: NftClient = NftClient(trezoaplex: self)
+    public lazy var auctionHouse: AuctionHouseClient = AuctionHouseClient(trezoaplex: self)
+    public lazy var candyMachine: CandyMachineClient = CandyMachineClient(trezoaplex: self)
+    public lazy var candyMachineV3: CandyMachineV3Client = CandyMachineV3Client(trezoaplex: self)
 
     public init(connection: Connection, identityDriver: IdentityDriver, storageDriver: StorageDriver) {
         self.connection = connection

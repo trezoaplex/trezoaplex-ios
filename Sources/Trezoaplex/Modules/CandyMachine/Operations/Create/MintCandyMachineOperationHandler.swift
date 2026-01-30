@@ -12,13 +12,13 @@ import Trezoa
 typealias MintCandyMachineOperation = OperationResult<MintCandyMachineInput, OperationError>
 
 class MintCandyMachineOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = MintCandyMachineInput
     typealias O = NFT
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: MintCandyMachineOperation) -> OperationResult<NFT, OperationError> {
@@ -37,7 +37,7 @@ class MintCandyMachineOperationHandler: OperationHandler {
     private func createParametersFromInput(
         _ input: MintCandyMachineInput
     ) -> Result<MintCandyMachineBuilderParameters, OperationError> {
-        let defaultIdentity = metaplex.identity()
+        let defaultIdentity = trezoaplex.identity()
 
         guard let candyMachineCreatorPda = try? Candymachine.pda(address: input.candyMachine.address).get()
         else { return .failure(.couldNotFindCandyMachineCreatorPda) }
@@ -68,7 +68,7 @@ class MintCandyMachineOperationHandler: OperationHandler {
     ) -> OperationResult<NFT, OperationError> {
         let MintCandyMachineBuilder = TransactionBuilder.mintCandyMachineBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            MintCandyMachineBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            MintCandyMachineBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -78,7 +78,7 @@ class MintCandyMachineOperationHandler: OperationHandler {
             }
         }.flatMap { _ in
             OperationResult<NFT, OperationError>.init { callback in
-                self.metaplex.nft.findByMint(mintKey: parameters.mint) {
+                self.trezoaplex.nft.findByMint(mintKey: parameters.mint) {
                     callback($0)
                 }
             }

@@ -9,14 +9,14 @@ import Foundation
 import Trezoa
 
 public class NftClient {
-    let metaplex: Trezoaplex
+    let trezoaplex: Trezoaplex
 
-    public init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    public init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     public func findByMint(mintKey: PublicKey, onComplete: @escaping (Result<NFT, OperationError>) -> Void) {
-        let operation = FindNftByMintOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftByMintOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftByMintOperation.pure(.success(mintKey))).run { onComplete($0) }
     }
     
@@ -31,7 +31,7 @@ public class NftClient {
     }
 
     public func findByMetadata(_ metadata: PublicKey, onComplete: @escaping (Result<NFT, OperationError>) -> Void) {
-        let operation = FindNftByMetadataOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftByMetadataOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftByMetadataOperation.pure(.success(metadata))).run { onComplete($0) }
     }
     
@@ -46,7 +46,7 @@ public class NftClient {
     }
 
     public func findByToken(address: PublicKey, onComplete: @escaping (Result<NFT, OperationError>) -> Void) {
-        let operation = FindNftByTokenOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftByTokenOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftByTokenOperation.pure(.success(address))).run { onComplete($0) }
     }
     
@@ -61,7 +61,7 @@ public class NftClient {
     }
 
     public func findAllByMintList(mintKeys: [PublicKey], onComplete: @escaping (Result<[NFT?], OperationError>) -> Void) {
-        let operation = FindNftsByMintListOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftsByMintListOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftsByMintListOperation.pure(.success(mintKeys))).run { onComplete($0) }
     }
     
@@ -76,7 +76,7 @@ public class NftClient {
     }
 
     public func findAllByCreator(creator: PublicKey, position: Int? = 1, onComplete: @escaping (Result<[NFT?], OperationError>) -> Void) {
-        let operation = FindNftsByCreatorOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftsByCreatorOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftsByCreatorOperation.pure(.success(
             FindNftsByCreatorInput(
                 creator: creator,
@@ -95,7 +95,7 @@ public class NftClient {
     }
 
     public func findAllByCandyMachine(candyMachine: PublicKey, version: UInt8? = 2, onComplete: @escaping (Result<[NFT?], OperationError>) -> Void) {
-        let operation = FindNftsByCandyMachineOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftsByCandyMachineOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftsByCandyMachineOperation.pure(.success(
             FindNftsByCandyMachineInput(
                 candyMachine: candyMachine,
@@ -114,7 +114,7 @@ public class NftClient {
     }
 
     public func findAllByOwner(publicKey: PublicKey, onComplete: @escaping (Result<[NFT?], OperationError>) -> Void) {
-        let operation = FindNftsByOwnerOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = FindNftsByOwnerOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: FindNftsByOwnerOperation.pure(.success(publicKey))).run { onComplete($0) }
     }
     
@@ -129,7 +129,7 @@ public class NftClient {
     }
 
     public func createNft(input: CreateNftInput, onComplete: @escaping (Result<NFT, OperationError>) -> Void) {
-        let operation = CreateNftOnChainOperationHandler(metaplex: self.metaplex)
+        let operation = CreateNftOnChainOperationHandler(trezoaplex: self.trezoaplex)
         operation.handle(operation: CreateNftOperation.pure(.success(input))).run { onComplete($0) }
     }
     

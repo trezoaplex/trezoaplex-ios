@@ -4,7 +4,7 @@
 //
 //  Created by Michael J. Huber Jr. on 11/14/22.
 //
-/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:metaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
+/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:trezoaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
 ///
 /// ```
 /// yarn install
@@ -18,15 +18,15 @@
 //
 //final class MintCandyMachineOperationTests: XCTestCase {
 //    func testMintCandyMachineOperation() {
-//        let metaplex = TestDataProvider.createTrezoaplex()
+//        let trezoaplex = TestDataProvider.createTrezoaplex()
 //
-//        guard let candyMachine = CandyMachineDataProvider.create(metaplex)
+//        guard let candyMachine = CandyMachineDataProvider.create(trezoaplex)
 //        else { return XCTFail("Couldn't create Candy Machine") }
 //
-//        guard let nft = CandyMachineDataProvider.mintCandyMachine(metaplex, candyMachine: candyMachine)
+//        guard let nft = CandyMachineDataProvider.mintCandyMachine(trezoaplex, candyMachine: candyMachine)
 //        else { return XCTFail("Couldn't mint NFT") }
 //
-//        guard let expectedNft = TestDataProvider.findNft(metaplex, mint: nft.mint)
+//        guard let expectedNft = TestDataProvider.findNft(trezoaplex, mint: nft.mint)
 //        else { return XCTFail("Couldn't find minted NFT") }
 //
 //        XCTAssertEqual(nft.mint, expectedNft.mint)

@@ -13,13 +13,13 @@ import XCTest
 
 final class FindCandyMachineV3ByAddressOperationTests: XCTestCase {
     
-    var metaplex: Trezoaplex!
+    var trezoaplex: Trezoaplex!
 
     override func setUpWithError() throws {
         let trezoaConnection = TrezoaConnectionDriver(endpoint: .mainnetBetaTrezoa)
         let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: PublicKey(string: "5Zzguz4NsSRFxGkHfM4FmsFpGZiCDtY72zH2jzMcqkJx")!)
         let storageDriver = MemoryStorageDriver()
-        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
+        trezoaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
     func testFindCandyMachineV3Operation() {
@@ -28,7 +28,7 @@ final class FindCandyMachineV3ByAddressOperationTests: XCTestCase {
 
         let lock = RunLoopSimpleLock()
         lock.dispatch { [weak self] in
-            let operation = FindCandyMachineV3ByAddressOperationHandler(metaplex: self!.metaplex)
+            let operation = FindCandyMachineV3ByAddressOperationHandler(trezoaplex: self!.trezoaplex)
             operation.handle(operation: FindCandyMachineV3ByAddressOperation.pure(.success(PublicKey(string: "3Nd6KpZYBUsHR2kXkzuWTBnxDdfqsnKHUHs3QDD1ijNC")!))).run {
                 result = $0
                 lock.stop()

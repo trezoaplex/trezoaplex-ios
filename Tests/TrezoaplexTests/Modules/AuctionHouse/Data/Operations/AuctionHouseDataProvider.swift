@@ -11,20 +11,20 @@ import Foundation
 @testable import Trezoaplex
 
 struct AuctionHouseDataProvider {
-    static func createAuctionHouse(_ metaplex: Trezoaplex) -> Auctionhouse? {
-        guard let auctionHouse = create(metaplex) else { return nil }
+    static func createAuctionHouse(_ trezoaplex: Trezoaplex) -> Auctionhouse? {
+        guard let auctionHouse = create(trezoaplex) else { return nil }
 
-        TestDataProvider.airDropFunds(metaplex, account: auctionHouse.auctionHouseFeeAccount)
+        TestDataProvider.airDropFunds(trezoaplex, account: auctionHouse.auctionHouseFeeAccount)
 
         return auctionHouse
     }
 
-    private static func create(_ metaplex: Trezoaplex) -> Auctionhouse? {
+    private static func create(_ trezoaplex: Trezoaplex) -> Auctionhouse? {
         var result: Result<Auctionhouse, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CreateAuctionHouseOperationHandler(metaplex: metaplex)
+            let operation = CreateAuctionHouseOperationHandler(trezoaplex: trezoaplex)
             operation.handle(
                 operation: CreateAuctionHouseOperation.pure(.success(
                     CreateAuctionHouseInput(sellerFeeBasisPoints: 200, auctioneerAuthority: nil)

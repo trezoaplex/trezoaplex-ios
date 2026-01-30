@@ -14,7 +14,7 @@ import Trezoa
 final class CreateNftOnChainOperationTests: XCTestCase {
     var account: HotAccount!
     var mintAccount: HotAccount!
-    var metaplex: Trezoaplex!
+    var trezoaplex: Trezoaplex!
 
     override func setUpWithError() throws {
         let phrase: [String] = "siege amazing camp income refuse struggle feed kingdom lawn champion velvet crystal stomach trend hen uncover roast nasty until hidden crumble city bag minute".components(separatedBy: " ")
@@ -25,7 +25,7 @@ final class CreateNftOnChainOperationTests: XCTestCase {
         let trezoaIdentityDriver = KeypairIdentityDriver(trezoaRPC: trezoaConnection.api, account: account)
         let storageDriver = MemoryStorageDriver()
 
-        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
+        trezoaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
 
     func testCreateNftOnChainOperation() {
@@ -46,7 +46,7 @@ final class CreateNftOnChainOperationTests: XCTestCase {
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CreateNftOnChainOperationHandler(metaplex: self.metaplex)
+            let operation = CreateNftOnChainOperationHandler(trezoaplex: self.trezoaplex)
             operation.handle(operation: CreateNftOperation.pure(.success(input))).run {
                 result = $0
                 lock.stop()

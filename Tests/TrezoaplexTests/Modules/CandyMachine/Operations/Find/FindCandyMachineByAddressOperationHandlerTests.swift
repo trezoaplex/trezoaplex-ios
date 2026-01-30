@@ -4,7 +4,7 @@
 //
 //  Created by Michael J. Huber Jr. on 11/14/22.
 //
-/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:metaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
+/// All Auction House tests are set to run locally using `amman`, but are commented out so CI can pass. To run these tests you will need the [js sdk](git@github.com:trezoaplex-foundation/js.git). With the repo cloned, from the terminal run the following commands from the `js` directory:
 ///
 /// ```
 /// yarn install
@@ -18,12 +18,12 @@
 //
 //final class FindCandyMachineByAddressOperationTests: XCTestCase {
 //    func testFindCandyMachineOperation() {
-//        let metaplex = TestDataProvider.createTrezoaplex()
+//        let trezoaplex = TestDataProvider.createTrezoaplex()
 //
-//        guard let candyMachine = CandyMachineDataProvider.create(metaplex)
+//        guard let candyMachine = CandyMachineDataProvider.create(trezoaplex)
 //        else { return XCTFail("Couldn't create Candy Machine") }
 //
-//        guard let expectedCandyMachine = CandyMachineDataProvider.findCandyMachineByAddress(metaplex, address: candyMachine.address)
+//        guard let expectedCandyMachine = CandyMachineDataProvider.findCandyMachineByAddress(trezoaplex, address: candyMachine.address)
 //        else { return XCTFail("Coudln't find Candy Machine") }
 //
 //        XCTAssertEqual(candyMachine.address, expectedCandyMachine.address)

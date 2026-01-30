@@ -18,16 +18,16 @@ struct TestDataProvider {
         let identityDriver = KeypairIdentityDriver(trezoaRPC: connection.api, account: account)
         let storageDriver = MemoryStorageDriver()
 
-        let metaplex = Trezoaplex(connection: connection, identityDriver: identityDriver, storageDriver: storageDriver)
-        airDropFunds(metaplex)
+        let trezoaplex = Trezoaplex(connection: connection, identityDriver: identityDriver, storageDriver: storageDriver)
+        airDropFunds(trezoaplex)
 
-        return metaplex
+        return trezoaplex
     }
 
-    static func createNft(_ metaplex: Trezoaplex, mintAccount: AccountState) -> NFT? {
+    static func createNft(_ trezoaplex: Trezoaplex, mintAccount: AccountState) -> NFT? {
         let input = CreateNftInput(
             mintAccountState: mintAccount,
-            account: metaplex.identity(),
+            account: trezoaplex.identity(),
             name: "Lil Foxy2009",
             symbol: "LF",
             uri: "https://bafybeig7fvs66jwfszmddy5ojxyjvitgs7sfoxlk3lz3qhclqmvqtfbi4y.ipfs.nftstorage.link/2009.json",
@@ -42,7 +42,7 @@ struct TestDataProvider {
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = CreateNftOnChainOperationHandler(metaplex: metaplex)
+            let operation = CreateNftOnChainOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: CreateNftOperation.pure(.success(input))).run {
                 result = $0
                 lock.stop()
@@ -53,12 +53,12 @@ struct TestDataProvider {
         return try? result?.get()
     }
 
-    static func findNft(_ metaplex: Trezoaplex, mint: PublicKey) -> NFT? {
+    static func findNft(_ trezoaplex: Trezoaplex, mint: PublicKey) -> NFT? {
         var result: Result<NFT, OperationError>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            let operation = FindNftByMintOnChainOperationHandler(metaplex: metaplex)
+            let operation = FindNftByMintOnChainOperationHandler(trezoaplex: trezoaplex)
             operation.handle(operation: FindNftByMintOperation.pure(.success(mint))).run {
                 result = $0
                 lock.stop()
@@ -70,14 +70,14 @@ struct TestDataProvider {
     }
 
     @discardableResult
-    static func airDropFunds(_ metaplex: Trezoaplex, account publicKey: PublicKey? = nil) -> String? {
-        let account = publicKey ?? metaplex.identity().publicKey
+    static func airDropFunds(_ trezoaplex: Trezoaplex, account publicKey: PublicKey? = nil) -> String? {
+        let account = publicKey ?? trezoaplex.identity().publicKey
         
         var result: Result<String, Error>?
 
         let lock = RunLoopSimpleLock()
         lock.dispatch {
-            metaplex.connection.api.requestAirdrop(
+            trezoaplex.connection.api.requestAirdrop(
                 account: account.base58EncodedString,
                 lamports: 1_000_000_000_000
             ) {

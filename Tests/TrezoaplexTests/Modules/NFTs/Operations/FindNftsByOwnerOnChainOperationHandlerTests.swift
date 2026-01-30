@@ -11,20 +11,20 @@ import Trezoa
 @testable import Trezoaplex
 
 final class FindNftsByOwnerOnChainOperationHandlerTests: XCTestCase {
-    var metaplex: Trezoaplex!
+    var trezoaplex: Trezoaplex!
     
     override func setUpWithError() throws {
         let trezoaConnection = TrezoaConnectionDriver(endpoint: .devnetTrezoa)
         let trezoaIdentityDriver = ReadOnlyIdentityDriver(trezoaRPC: trezoaConnection.api, publicKey: TEST_PUBLICKEY)
         let storageDriver = MemoryStorageDriver()
-        metaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
+        trezoaplex = Trezoaplex(connection: trezoaConnection, identityDriver: trezoaIdentityDriver, storageDriver: storageDriver)
     }
     
     func testFindNftsByOwnerOperation(){
         var result: Result<[NFT?], OperationError>?
         let lock = RunLoopSimpleLock()
         lock.dispatch { [weak self] in
-            let operation = FindNftsByOwnerOnChainOperationHandler(metaplex: self!.metaplex)
+            let operation = FindNftsByOwnerOnChainOperationHandler(trezoaplex: self!.trezoaplex)
             operation.handle(operation: FindNftsByOwnerOperation.pure(.success(TEST_PUBLICKEY))).run {
                 result = $0
                 lock.stop()

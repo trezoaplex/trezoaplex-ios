@@ -12,13 +12,13 @@ import Trezoa
 typealias CreateCandyMachineOperation = OperationResult<CreateCandyMachineInput, OperationError>
 
 class CreateCandyMachineOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = CreateCandyMachineInput
     typealias O = CandyMachine
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: CreateCandyMachineOperation) -> OperationResult<CandyMachine, OperationError> {
@@ -43,12 +43,12 @@ class CreateCandyMachineOperationHandler: OperationHandler {
                 return
             }
             
-            self.metaplex.connection.getCreatingTokenAccountFee(space: input.accountSize) { result in
+            self.trezoaplex.connection.getCreatingTokenAccountFee(space: input.accountSize) { result in
                 switch result {
                 case .success(let lamports):
                     let parameters = CreateCandyMachineBuilderParameters(
                         createCandyMachineInput: input,
-                        defaultIdentity: self.metaplex.identity(),
+                        defaultIdentity: self.trezoaplex.identity(),
                         lamports: lamports
                     )
                     callback(.success(parameters))
@@ -64,7 +64,7 @@ class CreateCandyMachineOperationHandler: OperationHandler {
     ) -> OperationResult<CandyMachine, OperationError> {
         let CreateCandyMachineBuilder = TransactionBuilder.createCandyMachineBuilder(parameters: parameters)
         let operation = OperationResult<SignatureStatus, OperationError>.init { callback in
-            CreateCandyMachineBuilder.sendAndConfirm(metaplex: self.metaplex) { result in
+            CreateCandyMachineBuilder.sendAndConfirm(trezoaplex: self.trezoaplex) { result in
                 switch result {
                 case .success(let status):
                     callback(.success(status))
@@ -74,7 +74,7 @@ class CreateCandyMachineOperationHandler: OperationHandler {
             }
         }.flatMap { _ in
             OperationResult<CandyMachine, OperationError>.init { callback in
-                self.metaplex.candyMachine.findByAddress(parameters.candyMachine) {
+                self.trezoaplex.candyMachine.findByAddress(parameters.candyMachine) {
                     callback($0)
                 }
             }

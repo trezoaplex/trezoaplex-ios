@@ -11,19 +11,19 @@ import Trezoa
 typealias LoadPurchaseOperation = OperationResult<LazyPurchase, OperationError>
 
 class LoadPurchaseOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = LazyPurchase
     typealias O = Purchase
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: LoadPurchaseOperation) -> OperationResult<Purchase, OperationError> {
         operation.flatMap { lazyPurchase in
             OperationResult<Purchase, OperationError>.init { callback in
-                self.metaplex.nft.findByMetadata(lazyPurchase.metadata) { result in
+                self.trezoaplex.nft.findByMetadata(lazyPurchase.metadata) { result in
                     switch result {
                     case .success(let nft):
                         callback(.success(Purchase(purchaseReceipt: lazyPurchase, nft: nft)))

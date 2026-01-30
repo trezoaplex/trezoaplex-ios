@@ -10,10 +10,10 @@ import Foundation
 import Trezoa
 
 public class AuctionHouseClient {
-    let metaplex: Trezoaplex
+    let trezoaplex: Trezoaplex
 
-    public init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    public init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     // MARK: - Auction House
@@ -31,7 +31,7 @@ public class AuctionHouseClient {
         auctioneerAuthority: PublicKey? = nil,
         onComplete: @escaping (Result<Auctionhouse, OperationError>) -> Void
     ) {
-        let operation = CreateAuctionHouseOperationHandler(metaplex: metaplex)
+        let operation = CreateAuctionHouseOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CreateAuctionHouseOperation.pure(.success(
             CreateAuctionHouseInput(
                 sellerFeeBasisPoints: sellerFeeBasisPoints,
@@ -49,7 +49,7 @@ public class AuctionHouseClient {
     }
 
     public func findByAddress(_ address: PublicKey, onComplete: @escaping (Result<Auctionhouse, OperationError>) -> Void) {
-        let operation = FindAuctionHouseByAddressOperationHandler(metaplex: metaplex)
+        let operation = FindAuctionHouseByAddressOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindAuctionHouseByAddressOperation.pure(.success(address))).run { onComplete($0) }
     }
 
@@ -58,7 +58,7 @@ public class AuctionHouseClient {
         and treasuryMint: PublicKey,
         onComplete: @escaping (Result<Auctionhouse, OperationError>) -> Void
     ) {
-        let operation = FindAuctionHouseByCreatorAndMintOperationHandler(metaplex: metaplex)
+        let operation = FindAuctionHouseByCreatorAndMintOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindAuctionHouseByCreatorAndMintOperation.pure(.success(
             FindAuctionHouseByCreatorAndMintInput(creator: creator, treasuryMint: treasuryMint)
         ))).run { onComplete($0) }
@@ -80,7 +80,7 @@ public class AuctionHouseClient {
         bookkeeper: Account? = nil,
         onComplete: @escaping (Result<Bid, OperationError>) -> Void
     ) {
-        let operation = CreateBidOperationHandler(metaplex: metaplex)
+        let operation = CreateBidOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CreateBidOperation.pure(.success(
             CreateBidInput(
                 auctionHouse: auctionHouse,
@@ -103,7 +103,7 @@ public class AuctionHouseClient {
         auctionHouse: AuctionhouseArgs,
         onComplete: @escaping (Result<Bid, OperationError>) -> Void
     ) {
-        let operation = FindBidByReceiptOperationHandler(metaplex: metaplex)
+        let operation = FindBidByReceiptOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindBidByReceiptOperation.pure(.success(
             FindBidByReceiptInput(
                 address: address,
@@ -117,7 +117,7 @@ public class AuctionHouseClient {
         auctionHouse: AuctionhouseArgs,
         onComplete: @escaping (Result<Bid, OperationError>) -> Void
     ) {
-        let operation = FindBidByTradeStateOperationHandler(metaplex: metaplex)
+        let operation = FindBidByTradeStateOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindBidByTradeStateOperation.pure(.success(
             FindBidByTradeStateInput(address: address, auctionHouse: auctionHouse)
         ))).run { onComplete($0) }
@@ -128,7 +128,7 @@ public class AuctionHouseClient {
         auctionHouse: AuctionhouseArgs,
         onComplete: @escaping (Result<[Bidreceipt], OperationError>) -> Void
     ) {
-        let operation = FindBidsByPublicKeyFieldOperationHandler(metaplex: metaplex)
+        let operation = FindBidsByPublicKeyFieldOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindBidsByPublicKeyFieldOperation.pure(.success(
             FindBidsByPublicKeyFieldInput(
                 type: type,
@@ -138,7 +138,7 @@ public class AuctionHouseClient {
     }
 
     public func loadBid(_ bid: LazyBid, onComplete: @escaping (Result<Bid, OperationError>) -> Void) {
-        let operation = LoadBidOperationHandler(metaplex: metaplex)
+        let operation = LoadBidOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: LoadBidOperation.pure(.success(bid))).run { onComplete($0) }
     }
 
@@ -148,7 +148,7 @@ public class AuctionHouseClient {
         bid: Bid,
         onComplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
     ) {
-        let operation = CancelBidOperationHandler(metaplex: metaplex)
+        let operation = CancelBidOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CancelBidOperation.pure(.success(
             CancelBidInput(
                 auctioneerAuthority: auctioneerAuthority,
@@ -173,7 +173,7 @@ public class AuctionHouseClient {
         bookkeeper: Account? = nil,
         onComplete: @escaping (Result<Listing, OperationError>) -> Void
     ) {
-        let operation = CreateListingOperationHandler(metaplex: metaplex)
+        let operation = CreateListingOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CreateListingOperation.pure(.success(
             CreateListingInput(
                 auctionHouse: auctionHouse,
@@ -195,7 +195,7 @@ public class AuctionHouseClient {
         auctionHouse: AuctionhouseArgs,
         onComplete: @escaping (Result<Listing, OperationError>) -> Void
     ) {
-        let operation = FindListingByReceiptOperationHandler(metaplex: metaplex)
+        let operation = FindListingByReceiptOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindListingByReceiptOperation.pure(.success(
             FindListingByReceiptInput(
                 address: address,
@@ -205,7 +205,7 @@ public class AuctionHouseClient {
     }
 
     public func loadListing(_ listing: LazyListing, onComplete: @escaping (Result<Listing, OperationError>) -> Void) {
-        let operation = LoadListingOperationHandler(metaplex: metaplex)
+        let operation = LoadListingOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: LoadListingOperation.pure(.success(listing))).run { onComplete($0) }
     }
 
@@ -215,7 +215,7 @@ public class AuctionHouseClient {
         listing: Listing,
         onComplete: @escaping (Result<SignatureStatus, OperationError>) -> Void
     ) {
-        let operation = CancelListingOperationHandler(metaplex: metaplex)
+        let operation = CancelListingOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: CancelListingOperation.pure(.success(
             CancelListingInput(
                 auctioneerAuthority: auctioneerAuthority,
@@ -236,7 +236,7 @@ public class AuctionHouseClient {
         printReceipt: Bool = true,
         onComplete: @escaping (Result<Purchase, OperationError>) -> Void
     ) {
-        let operation = ExecuteSaleOperationHandler(metaplex: metaplex)
+        let operation = ExecuteSaleOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: ExecuteSaleOperation.pure(.success(
             ExecuteSaleInput(
                 bid: bid,
@@ -254,7 +254,7 @@ public class AuctionHouseClient {
         auctionHouse: AuctionhouseArgs,
         onComplete: @escaping (Result<Purchase, OperationError>) -> Void
     ) {
-        let operation = FindPurchaseByReceiptOperationHandler(metaplex: metaplex)
+        let operation = FindPurchaseByReceiptOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: FindPurchaseByReceiptOperation.pure(.success(
             FindPurchaseByReceiptInput(
                 address: address,
@@ -264,7 +264,7 @@ public class AuctionHouseClient {
     }
 
     public func loadPurchase(_ purchase: LazyPurchase, onComplete: @escaping (Result<Purchase, OperationError>) -> Void) {
-        let operation = LoadPurchaseOperationHandler(metaplex: metaplex)
+        let operation = LoadPurchaseOperationHandler(trezoaplex: trezoaplex)
         operation.handle(operation: LoadPurchaseOperation.pure(.success(purchase))).run { onComplete($0) }
     }
 }

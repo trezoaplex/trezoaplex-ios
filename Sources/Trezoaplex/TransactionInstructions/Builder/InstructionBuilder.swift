@@ -9,9 +9,9 @@ import Foundation
 import Trezoa
 
 struct InstructionBuilder {
-    let metaplex: Trezoaplex
+    let trezoaplex: Trezoaplex
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 }

@@ -12,15 +12,15 @@ typealias FindNftsByMintListOperation = OperationResult<[PublicKey], OperationEr
 
 class FindNftsByMintListOnChainOperationHandler: OperationHandler {
 
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
     private let gmaBuilder: GmaBuilder
 
     typealias I = [PublicKey]
     typealias O = [NFT?]
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
-        self.gmaBuilder = GmaBuilder(connection: self.metaplex.connection, publicKeys: [], options: nil)
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
+        self.gmaBuilder = GmaBuilder(connection: self.trezoaplex.connection, publicKeys: [], options: nil)
     }
 
     func handle(operation: FindNftsByMintListOperation) -> OperationResult<[NFT?], OperationError> {

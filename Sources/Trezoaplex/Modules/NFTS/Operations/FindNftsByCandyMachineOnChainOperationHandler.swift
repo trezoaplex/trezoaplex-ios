@@ -17,13 +17,13 @@ typealias FindNftsByCandyMachineOperation = OperationResult<FindNftsByCandyMachi
 
 let candyMachineId = PublicKey(string: "cndy3Z4yapfJBmL3ShUp5exZKqR3z33thTzeNMm2gRZ")!
 class FindNftsByCandyMachineOnChainOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = FindNftsByCandyMachineInput
     typealias O = [NFT?]
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindNftsByCandyMachineOperation) -> OperationResult<[NFT?], OperationError> {
@@ -45,7 +45,7 @@ class FindNftsByCandyMachineOnChainOperationHandler: OperationHandler {
         }
 
         return candyMachinePublicKeyAndVersion.flatMap {
-            let operation = FindNftsByCreatorOnChainOperationHandler(metaplex: self.metaplex)
+            let operation = FindNftsByCreatorOnChainOperationHandler(trezoaplex: self.trezoaplex)
             return operation.handle(operation: FindNftsByCreatorOperation.pure(.success(
                 FindNftsByCreatorInput(creator: $0, position: 1)
             )))

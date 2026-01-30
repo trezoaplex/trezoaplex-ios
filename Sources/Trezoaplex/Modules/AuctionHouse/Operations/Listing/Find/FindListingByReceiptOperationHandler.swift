@@ -12,19 +12,19 @@ import Trezoa
 typealias FindListingByReceiptOperation = OperationResult<FindListingByReceiptInput, OperationError>
 
 class FindListingByReceiptOperationHandler: OperationHandler {
-    var metaplex: Trezoaplex
+    var trezoaplex: Trezoaplex
 
     typealias I = FindListingByReceiptInput
     typealias O = Listing
 
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindListingByReceiptOperation) -> OperationResult<Listing, OperationError> {
         operation.flatMap { input in
             OperationResult<Listingreceipt, Error>.init { callback in
-                Listingreceipt.fromAccountAddress(connection: self.metaplex.connection.api, address: input.address) {
+                Listingreceipt.fromAccountAddress(connection: self.trezoaplex.connection.api, address: input.address) {
                     callback($0)
                 }
             }
@@ -36,7 +36,7 @@ class FindListingByReceiptOperationHandler: OperationHandler {
                         listingReceipt: listingReceipt,
                         publicKey: input.address
                     )
-                    self.metaplex.auctionHouse.loadListing(lazyListing) {
+                    self.trezoaplex.auctionHouse.loadListing(lazyListing) {
                         callback($0)
                     }
                 }

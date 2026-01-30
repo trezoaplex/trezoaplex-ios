@@ -15,15 +15,15 @@ class FindNftsByOwnerOnChainOperationHandler: OperationHandler {
     typealias O = [NFT?]
     private var tokenGpaBuilder: TokenGpaBuilder?
 
-    var metaplex: Trezoaplex
-    init(metaplex: Trezoaplex) {
-        self.metaplex = metaplex
+    var trezoaplex: Trezoaplex
+    init(trezoaplex: Trezoaplex) {
+        self.trezoaplex = trezoaplex
     }
 
     func handle(operation: FindNftsByOwnerOperation) -> OperationResult<[NFT?], OperationError> {
         operation.flatMap { owner in
             self.tokenGpaBuilder = TokenProgram
-                .tokenAccounts(connection: self.metaplex.connection)
+                .tokenAccounts(connection: self.trezoaplex.connection)
 
             return self.tokenGpaBuilder!
                 .selectMint()
@@ -32,7 +32,7 @@ class FindNftsByOwnerOnChainOperationHandler: OperationHandler {
                 .getDataAsPublicKeys()
                 .mapError { OperationError.getFindNftsByOwnerOperation($0) }
         }.flatMap { (publicKeys: [PublicKey]) in
-            let operation = FindNftsByMintListOnChainOperationHandler(metaplex: self.metaplex)
+            let operation = FindNftsByMintListOnChainOperationHandler(trezoaplex: self.trezoaplex)
             return operation.handle(operation: FindNftsByMintListOperation.pure(.success(
                 publicKeys
             )))
