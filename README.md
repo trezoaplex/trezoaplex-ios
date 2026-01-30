@@ -8,7 +8,7 @@ Please check the [Satple App](https://github.com/trezoaplex-foundation/trezoaple
 
 ## Installation
 
-From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoaplex-iOS to your project.
+From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoaplex-iOS to your trezoa.
 
 - File > Add Packages
 - Search `https://github.com/trezoaplex-foundation/trezoaplex-ios`
@@ -16,7 +16,7 @@ From Xcode 14, you can use [Swift Package Manager](https://swift.org/package-man
 - Select "branch" with "main"
 - Add package
 
-If you encounter any problem or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app)  guide article from Apple.
+If you encounter any problem or have a question on adding the package to an Xcode trezoa, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app)  guide article from Apple.
 
 ## Requirements
 
